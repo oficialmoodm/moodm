@@ -1,0 +1,39 @@
+{
+  "winget": {
+    "core": [
+      "Microsoft.WindowsTerminal",
+      "Microsoft.PowerShell",
+      "Git.Git",
+      "7zip.7zip",
+      "Microsoft.VisualStudioCode",
+      "Python.Python.3.12"
+    ],
+    "network_and_recon": [
+      "Insecure.Nmap",
+      "WiresharkFoundation.Wireshark",
+      "PuTTY.PuTTY",
+      "WinSCP.WinSCP"
+    ],
+    "web_auditing": [
+      "PortSwigger.BurpSuite.Community",
+      "OWASP.ZAP",
+      "Postman.Postman"
+    ],
+    "system_and_diagnostics": [
+      "Microsoft.Sysinternals.Suite",
+      "Notepad++.Notepad++"
+    ]
+  },
+  "wsl": {
+    "enabled": true,
+    "defaultDistro": "kali-linux"
+  },
+  "labFolders": [
+    "C:\\Lab\\Tools",
+    "C:\\Lab\\Engagements",
+    "C:\\Lab\\Wordlists",
+    "C:\\Lab\\Reports",
+    "C:\\Lab\\VMs",
+    "C:\\Lab\\Scripts"
+  ]
+}

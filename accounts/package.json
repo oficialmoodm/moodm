@@ -1,0 +1,19 @@
+{
+  "name": "moodm-accounts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/mesh-identity.test.mjs tests/mesh-phase1-1-adversarial.test.mjs"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.25"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.137.0"
+  }
+}

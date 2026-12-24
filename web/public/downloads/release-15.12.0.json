@@ -1,0 +1,11 @@
+{
+  "version": "15.12.0",
+  "installer": "Moodm-v15.12.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "CA5EFFDC9F5616A3A27EA43D17FD25C7672D8371FB5746FF32C4F6D9502A9F2B",
+  "package_bytes": 234244145,
+  "parts": 12,
+  "release_date": "2026-12-16T19:45:15.607Z",
+  "release_notes": "Moodm 15.12.0: corrección de motores de fondo en vivo (WebGL ya no queda en negro al cambiar desde/hacia Album Canvas 2D), sincronización en tiempo real del preview con la portada actual y sliders en pausa, y proxy CORS ampliado para URLs http/https.",
+  "signature": "5c1b90bbc6a7ae228b35f807b4ddf178a5b3802cec222ec4aa3e212891bd930635ea894b2703bac0e48d291de237233da2d9ff22b40104e3c5dc1d39b6522b02"
+}

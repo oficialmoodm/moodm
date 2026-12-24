@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MESH by Moodm",
+  "version": "2.0.0",
+  "identifier": "app.moodm.mesh",
+  "build": {
+    "frontendDist": "../out",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "mesh. by Moodm",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true,
+        "backgroundColor": "#f3f0ea"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri: http://tauri.localhost https://tauri.localhost; script-src 'self' 'unsafe-inline' 'unsafe-eval' tauri: http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' tauri: http://tauri.localhost https://tauri.localhost https://fonts.googleapis.com; font-src 'self' data: tauri: http://tauri.localhost https://tauri.localhost https://fonts.gstatic.com; img-src 'self' data: blob: https: tauri: http://tauri.localhost https://tauri.localhost; connect-src 'self' tauri: http://tauri.localhost https://tauri.localhost https://moodm-accounts.societext.workers.dev https://*.moodm.app https://*.workers.dev http://127.0.0.1:8788 http://localhost:8788;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

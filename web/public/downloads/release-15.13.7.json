@@ -1,0 +1,11 @@
+{
+  "version": "15.13.7",
+  "installer": "Moodm-v15.13.7-Windows.exe",
+  "installer_sha256": "8CC46D50677091AE2EF480B94F4EE14B5F3CC8FCB7A9FC741B1B7EE095F5505E",
+  "package_sha256": "0C255D9B50EDCFFDC59ACF2D8909D90200D48755AC666941219D17F58ADEF51D",
+  "package_bytes": 235082637,
+  "parts": 12,
+  "release_date": "2026-12-24T05:00:47.986Z",
+  "release_notes": "Moodm 15.13.7: Replay inmersivo 100% pantalla completa sin HUD con fondo de mosaicos geométricos Bauhaus animados y Video Replay interactivo de 3 minutos con canciones reales por capítulo (incluyendo canciones de acompañamiento y tu Top personal), Letras a pantalla completa estilo Apple Music, HUD flotante dividido, corrección de detección SMTC ante agente elevado, corrección de pausas inesperadas, arreglo de Nemotron y modal de código MESH de 6 dígitos.",
+  "signature": "ba485598b1d9186b904c9647c3f4d3172df98deb1cf9caacb859af9d20736a2b0e08edca4309b344c8eb94c9943e4f310e95aee1454a708413963147ca6c170a"
+}

@@ -1,0 +1,12 @@
+{
+  "version": "15.0.1",
+  "installer": "Moodm-v15.0.1-Windows.exe",
+  "installer_sha256": "DA2A1B3E02F8719479D8F4FC55677648A44349D8F966A411EDCBFAF9E8940FF7",
+  "package_sha256": "9087AAAC53B83B5F4517F25D5000895398B0ADD332CBB4D73929676734960B59",
+  "package_bytes": 397372861,
+  "parts": 19,
+  "release_date": "2026-11-15T19:45:39.5099014Z",
+  "release_notes": "Moodm 15.0.1\n- Ventana y vista de Letras completamente sin borde superior ni barras translúcidas.\n- Pixel Edition rediseñado sobre la distribución original: tipografía pixelada local, bordes biselados 16-bit, paletas Midnight/Warm CRT/Moss/Mono, barras segmentadas e iconos nítidos.\n- Portadas musicales pixeladas por bloques y configuración visual completa en Personalización.\n- Bienvenidas de Mō por sección, con recuerdo de recorridos completados y cuatro medallas adicionales en Perfil.\n",
+  "signature": "NotSigned",
+  "note": "Package and installer hashes recorded."
+}

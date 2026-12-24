@@ -1,0 +1,111 @@
+{
+  "phase": "P0.1 — Validación automatizada",
+  "project": "MOODM MESH 0.7",
+  "evaluatedAt": "2026-11-24T15:47:45-06:00",
+  "environment": {
+    "os": "Windows_NT x64",
+    "nodeVersion": "v24.15.0",
+    "cargoVersion": "1.99.0 (5f94df478 2026-08-27)",
+    "rustcVersion": "1.99.0 (b940084d7 2026-09-28)",
+    "gitCommit": "350d8d5e3eb41ba16fea1ae68bb994fa82460b3b"
+  },
+  "constraints": {
+    "meshEnabledDefault": false,
+    "meshReadOnlyDefault": true,
+    "meshFallbackDefault": true,
+    "persistenceWritesBlocked": true,
+    "productionDatabaseMutations": 0,
+    "visualChangesIntroduced": 0
+  },
+  "rustEngine": {
+    "fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exitCode": 0,
+      "status": "PASSED",
+      "log": "qa/mesh/rust-fmt-initial.log"
+    },
+    "test": {
+      "command": "cargo test --workspace --all-targets",
+      "exitCode": 0,
+      "passed": 358,
+      "failed": 0,
+      "ignored": 0,
+      "durationSeconds": 24.76,
+      "status": "PASSED",
+      "log": "qa/mesh/rust-tests.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0,
+      "durationSeconds": 4.31,
+      "status": "PASSED",
+      "log": "qa/mesh/clippy.log"
+    },
+    "buildRelease": {
+      "command": "cargo build --release",
+      "exitCode": 0,
+      "durationSeconds": 9.86,
+      "binary": "mesh/target/release/mesh.exe",
+      "binarySizeBytes": 2334208,
+      "binarySha256": "de3c50812d8ed3b16bc6693c7db0c0e8b7010ce6079b07155ac30a5b3a3ca919",
+      "status": "PASSED",
+      "log": "qa/mesh/build.log"
+    }
+  },
+  "electronIntegration": {
+    "typecheck": {
+      "command": "tsc -b",
+      "exitCode": 0,
+      "status": "PASSED"
+    },
+    "viteBuild": {
+      "command": "vite build",
+      "exitCode": 0,
+      "rendererBundle": "electron/dist/index.html",
+      "mainBundle": "electron/dist-electron/main.js",
+      "preloadBundle": "electron/dist-electron/preload.cjs",
+      "status": "PASSED"
+    },
+    "unitAndIntegrationSuites": {
+      "testFilesTotal": 99,
+      "testFilesPassed": 99,
+      "testFilesFailed": 0,
+      "testsTotal": 470,
+      "testsPassed": 470,
+      "testsFailed": 0,
+      "status": "PASSED",
+      "log": "qa/mesh/electron-tests.log",
+      "keySuites": {
+        "meshBridge": {
+          "file": "electron/meshBridge.test.ts",
+          "passed": 11,
+          "failed": 0
+        },
+        "overlay": {
+          "file": "electron/overlay.test.ts",
+          "passed": 1,
+          "failed": 0
+        },
+        "lyrics": {
+          "file": "electron/moodm-lyrics.test.ts",
+          "passed": 9,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "regressionVerifications": {
+    "unexpectedProcessExitHandled": true,
+    "nonexistentBinaryFallback": true,
+    "malformedJsonIgnoredCleanly": true,
+    "killSwitchDeactivationDiscardsLateEvents": true,
+    "rapidProviderSwitchingDeduplicated": true,
+    "consecutiveRestartsWindowThrottled": true,
+    "duplicateCommandsPrevented": true,
+    "persistenceOperationsBlocked": true
+  },
+  "overallVerdict": "PASSED_P0_1",
+  "launchReadiness": "NO-GO (Fases P0.2 a P0.7 pendientes de validación en Windows)"
+}

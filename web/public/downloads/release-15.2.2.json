@@ -1,0 +1,11 @@
+{
+  "version": "15.2.2",
+  "installer": "Moodm-v15.2.2-Windows.exe",
+  "installer_sha256": "1A9E21D20F0A4ACD9975BCB7504699436FD54646F6FD2BA836AA8F27697631B3",
+  "package_sha256": "1A9E21D20F0A4ACD9975BCB7504699436FD54646F6FD2BA836AA8F27697631B3",
+  "package_bytes": 162189683,
+  "parts": 8,
+  "release_date": "2026-12-04T23:38:49.219Z",
+  "release_notes": "Moodm v15.2.2 añade el fondo blur animado de la app y letras con seguimiento sílaba por sílaba en aparición también en la cápsula clásica Mood / Moodom.",
+  "signature": "c6f1b1de8b9f2b2bc2d4ee181612b27767eec16dcce7ad3c26702d15e8b4afadcd6fe337bf5df9e6006f80545ac6bf1288e16eb49e0711806b80939c7c6d8c09"
+}

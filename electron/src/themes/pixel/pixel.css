@@ -1,0 +1,610 @@
+/* ============================================================================
+   MOODM 256 PIXELES EDITION (Modern High-Definition Cyber-Aesthetic)
+   Preserves authentic original living atmosphere (desvanecido) with sleek,
+   contemporary glass controls — no retro chunky Mario-style beveled buttons.
+   ============================================================================ */
+
+:root[data-moodm-theme="pixel"] {
+  --px-bg: #090d0e;
+  --px-bg-deep: #06090a;
+  --px-surface: rgba(18, 24, 27, 0.72);
+  --px-surface-alt: rgba(12, 17, 20, 0.85);
+  --px-surface-raised: rgba(28, 36, 42, 0.88);
+  --px-border: rgba(255, 255, 255, 0.09);
+  --px-border-bright: rgba(255, 255, 255, 0.20);
+  --px-text: #f0f0ee;
+  --px-muted: #8b9ca2;
+  --px-accent: #a4c7d5;
+  --px-accent-ink: #070b0d;
+  --px-shadow: rgba(0, 0, 0, 0.45);
+}
+
+:root[data-moodm-theme="pixel"][data-pixel-palette="warm-crt"] {
+  --px-bg: #120e0d;
+  --px-bg-deep: #0a0706;
+  --px-surface: rgba(30, 22, 19, 0.74);
+  --px-surface-alt: rgba(20, 14, 12, 0.86);
+  --px-surface-raised: rgba(44, 32, 28, 0.88);
+  --px-border: rgba(230, 185, 145, 0.12);
+  --px-border-bright: rgba(230, 185, 145, 0.26);
+  --px-text: #f6ede3;
+  --px-muted: #b09a8c;
+  --px-accent: #e5b779;
+  --px-accent-ink: #120e0d;
+  --px-shadow: rgba(0, 0, 0, 0.50);
+}
+
+:root[data-moodm-theme="pixel"][data-pixel-palette="moss"] {
+  --px-bg: #0b110e;
+  --px-bg-deep: #060907;
+  --px-surface: rgba(20, 31, 25, 0.74);
+  --px-surface-alt: rgba(13, 21, 17, 0.86);
+  --px-surface-raised: rgba(30, 46, 37, 0.88);
+  --px-border: rgba(155, 200, 165, 0.12);
+  --px-border-bright: rgba(155, 200, 165, 0.26);
+  --px-text: #e8f3e6;
+  --px-muted: #8fa694;
+  --px-accent: #9ec995;
+  --px-accent-ink: #0b110e;
+  --px-shadow: rgba(0, 0, 0, 0.50);
+}
+
+:root[data-moodm-theme="pixel"][data-pixel-palette="mono"] {
+  --px-bg: #0d0d0d;
+  --px-bg-deep: #060606;
+  --px-surface: rgba(24, 24, 24, 0.74);
+  --px-surface-alt: rgba(16, 16, 16, 0.86);
+  --px-surface-raised: rgba(36, 36, 36, 0.88);
+  --px-border: rgba(255, 255, 255, 0.11);
+  --px-border-bright: rgba(255, 255, 255, 0.28);
+  --px-text: #f5f5f5;
+  --px-muted: #969696;
+  --px-accent: #e0e0e0;
+  --px-accent-ink: #0d0d0d;
+  --px-shadow: rgba(0, 0, 0, 0.50);
+}
+
+/* Base shell & Full-Page Pixel Typography */
+:root[data-moodm-theme="pixel"] body,
+:root[data-moodm-theme="pixel"] .moodm-shell,
+:root[data-moodm-theme="pixel"] .moodm-widget,
+:root[data-moodm-theme="pixel"] .moodm-access {
+  background-color: var(--px-bg);
+  color: var(--px-text);
+  font-family: 'Pixelify Sans', 'Silkscreen', monospace !important;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+:root[data-moodm-theme="pixel"] :is(body, .moodm-shell, .moodm-widget, .moodm-access) *:not(svg):not(path):not(code):not(pre) {
+  font-family: 'Pixelify Sans', 'Silkscreen', monospace !important;
+}
+
+/* Original dynamic living atmosphere (desvanecido) + Pixel-by-Pixel Canvas Overlay */
+:root[data-moodm-theme="pixel"] .moodm-atmosphere,
+:root[data-moodm-theme="pixel"] .moodm-atmosphere-layer,
+:root[data-moodm-theme="pixel"] .moodm-atmosphere-color,
+:root[data-moodm-theme="pixel"] .moodm-atmosphere-art,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-bg,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-bg-art,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-bg-glow {
+  display: block !important;
+}
+
+:root[data-moodm-theme="pixel"] .pixel-mosaic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.36;
+  mix-blend-mode: soft-light;
+  filter: saturate(1.18);
+  transform: scale(1.04);
+  transform-origin: center;
+  z-index: 1;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-atmosphere-art,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-bg-art {
+  filter: saturate(1.32) brightness(0.72) !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget, .moodm-access) img:not([data-no-pixel="true"]):not(.moodm-lyrics-bg-art) {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+:root[data-moodm-theme="pixel"] .immersive-lyrics-bg-scrim {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.65) 100%) !important;
+}
+
+/* Subtle 256px micro-grid overlay */
+:root[data-moodm-theme="pixel"] .moodm-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity: 0.7;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-sidebar,
+:root[data-moodm-theme="pixel"] .moodm-workspace,
+:root[data-moodm-theme="pixel"] .moodm-player-dock,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-main {
+  z-index: 2;
+}
+
+/* 100% borderless window titlebar */
+:root[data-moodm-theme="pixel"] .moodm-titlebar,
+:root[data-moodm-theme="pixel"] .immersive-lyrics-topbar,
+:root[data-moodm-theme="pixel"] .moodm-access > header {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-window-controls button {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--px-muted) !important;
+  border-radius: 6px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-window-controls button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-window-controls button:last-child:hover {
+  background: #c53030 !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar HUD: sleek modern translucent surface */
+:root[data-moodm-theme="pixel"] .moodm-sidebar {
+  background: var(--px-surface-alt) !important;
+  border-right: 1px solid var(--px-border) !important;
+  box-shadow: 2px 0 28px var(--px-shadow) !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-version-tag,
+:root[data-moodm-theme="pixel"] .moodm-version-badge {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--px-accent) !important;
+  border: 1px solid var(--px-border-bright) !important;
+  border-radius: 4px !important;
+  font-size: 9.5px !important;
+  font-family: 'Silkscreen', var(--font-geist-mono), monospace !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 0 12px rgba(164, 199, 213, 0.14) !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-nav,
+:root[data-moodm-theme="pixel"] .moodm-nav-item,
+:root[data-moodm-theme="pixel"] .moodm-search-shortcut {
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  color: var(--px-muted) !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+  box-shadow: none !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-nav:hover,
+:root[data-moodm-theme="pixel"] .moodm-nav-item:hover,
+:root[data-moodm-theme="pixel"] .moodm-search-shortcut:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  border-color: var(--px-border) !important;
+  transform: translateX(2px) !important;
+  box-shadow: none !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-nav.active,
+:root[data-moodm-theme="pixel"] .moodm-nav-item.active {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  border-color: var(--px-border-bright) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-nav.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 4px;
+  border-radius: 1px;
+  background: var(--px-accent);
+  box-shadow: 0 0 10px var(--px-accent);
+}
+
+/* Floating Player Dock: Modern Pixel-Grid Surface */
+:root[data-moodm-theme="pixel"] .moodm-player-dock {
+  background-color: var(--px-surface-raised) !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid var(--px-border-bright) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Modern Surfaces & Cards (No chunky Mario bevels!) */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget, .moodm-access) :is(
+  .moodm-card,
+  .moodm-auth-card,
+  .moodm-confirm,
+  .moodm-lyrics-player-card,
+  .moodm-lyrics-island,
+  .moodm-lyrics-scroll,
+  .moodm-pulse-tile,
+  .moodm-track,
+  .moodm-album-tile,
+  .music-hero-card,
+  .music-hero-redesigned,
+  .music-availability-card,
+  .music-album-card,
+  .music-album-aggregate-card,
+  .music-album-showcase,
+  .music-album-tracklist,
+  .music-album-inspector,
+  .music-album-track-row,
+  .stats-kpi-card,
+  .playlist-hero-banner-card,
+  .playlist-nav-card,
+  .playlist-track-row,
+  .playlist-discovery-box,
+  .replay-panel,
+  .replay-stat-card,
+  .replay-entity-card,
+  .replay-slide-visual-card,
+  .archive-motion-card,
+  .archive-sequence-card,
+  .archive-playlist-preview-card,
+  .archive-replay-stat-box,
+  .archive-replay-video-frame,
+  .artist-v12-hero,
+  .artist-v12-single-panel,
+  .artist-v12-album-card,
+  .artist-v12-dropdown,
+  .pulse-card,
+  .pulse-privacy-banner,
+  .pulse-observation-box,
+  .pulse-journal-entry,
+  .ut-card,
+  .ut-surface,
+  .ut-play-controls-card,
+  .ut-play-status-box,
+  .ut-play-chord-card,
+  .ut-play-tuner-box,
+  .ut-play-strum-box,
+  .ut-play-modal,
+  .immersive-lyrics-scroll-panel,
+  .immersive-more-popover,
+  .dock-playlist-popover,
+  .dock-taskbar-widget,
+  .pixel-edition-panel,
+  .pixel-palette-card,
+  .pixel-choice-btn,
+  .pixel-toggle-row,
+  .mo-dialogue,
+  .moodm-widget,
+  .moodm-access__panel
+) {
+  background-color: var(--px-surface) !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid var(--px-border-bright) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+  color: var(--px-text);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-shell .immersive-lyrics-scroll-panel {
+  background-color: rgba(9, 13, 14, 0.56) !important;
+  border-radius: 16px !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-shell :is(
+  .moodm-track,
+  .music-album-card,
+  .music-album-track-row,
+  .playlist-track-row,
+  .playlist-nav-card,
+  .moodm-row,
+  .moodm-activity-row
+):hover {
+  background-color: var(--px-surface-raised) !important;
+  border-color: var(--px-border-bright) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ============================================================================
+   MODERN 256-PIXEL BUTTONS (Clean, Sleek & Contemporary — NO MARIO BUTTONS)
+   ============================================================================ */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget, .moodm-access) :is(
+  button:not(.moodm-window-controls button):not(.pixel-palette-card):not(.pixel-choice-btn):not(.moodm-nav):not(.moodm-search-shortcut):not(.music-album-card):not(.rating-segment-btn):not(.playlist-nav-card),
+  .moodm-btn,
+  .moodm-pill,
+  .music-chip,
+  .music-album-play-all,
+  .album-track-play-btn,
+  .rating-step-btn,
+  .music-hero-play-btn,
+  .music-hero-import-pill,
+  .music-hero-lyrics-pill,
+  .music-import,
+  .dock-tool-btn,
+  .dock-lyrics-pill,
+  .dock-favorite-pill-btn,
+  .moodm-playpause-btn,
+  .immersive-play-btn,
+  .immersive-ctrl-btn,
+  .immersive-back-btn,
+  .immersive-tool-pill,
+  .immersive-more-btn,
+  .playlist-play-cta,
+  .playlist-media-btn,
+  .pulse-btn,
+  .ut-btn,
+  .ut-play-btn,
+  .artist-v12-btn-play,
+  .artist-v12-btn-follow,
+  .artist-v12-btn-more,
+  .artist-v12-back-btn
+) {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  color: var(--px-text) !important;
+  border: 1px solid var(--px-border) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+/* Crisp pixel-pill controls */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) :is(
+  .moodm-pill,
+  .music-chip,
+  .dock-lyrics-pill,
+  .dock-favorite-pill-btn,
+  .immersive-tool-pill,
+  .music-hero-import-pill,
+  .music-hero-lyrics-pill,
+  .music-album-edition-pill,
+  .music-album-global-pill
+) {
+  border-radius: 6px !important;
+}
+
+/* Hover & Active Button States */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget, .moodm-access) :is(
+  button:not(.moodm-window-controls button):not(.pixel-palette-card):not(.pixel-choice-btn):not(.moodm-nav):not(.moodm-search-shortcut):not(.music-album-card):not(.rating-segment-btn):not(.playlist-nav-card):hover,
+  .moodm-btn:hover,
+  .music-chip:hover,
+  .dock-tool-btn:hover,
+  .dock-lyrics-pill:hover,
+  .ut-btn:hover,
+  .pulse-btn:hover
+) {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--px-border-bright) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget, .moodm-access) button:not(.moodm-window-controls button):active {
+  transform: scale(0.98) !important;
+}
+
+/* Primary Playback CTAs: Luminous & Sleek Pixel-Squircle */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) :is(
+  .moodm-playpause-btn,
+  .music-hero-play-btn,
+  .music-album-play-all,
+  .immersive-play-btn,
+  .playlist-play-cta,
+  .artist-v12-btn-play,
+  .ut-btn-primary
+) {
+  background-color: var(--px-accent) !important;
+  color: var(--px-accent-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(164, 199, 213, 0.32) !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) :is(
+  .moodm-playpause-btn:hover,
+  .music-hero-play-btn:hover,
+  .music-album-play-all:hover,
+  .immersive-play-btn:hover,
+  .playlist-play-cta:hover,
+  .artist-v12-btn-play:hover,
+  .ut-btn-primary:hover
+) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  transform: scale(1.04) !important;
+  box-shadow: 0 6px 26px rgba(255, 255, 255, 0.40) !important;
+}
+
+/* Selected state tabs & pills */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-access) :is(
+  .pixel-palette-card.selected,
+  .pixel-choice-btn.selected,
+  .playlist-nav-card.active,
+  .music-album-card.is-selected,
+  .moodm-album-tile.active,
+  .artist-v12-tab.active,
+  .ut-tab-btn.active,
+  .ut-seg-pill.active,
+  .music-chip.active,
+  [aria-selected="true"],
+  [aria-checked="true"].pixel-palette-card,
+  [aria-checked="true"].pixel-choice-btn
+) {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--px-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(164, 199, 213, 0.20) !important;
+}
+
+/* Badges & Chips */
+:root[data-moodm-theme="pixel"] .moodm-shell :is(
+  .music-album-badge,
+  .music-album-edition-pill,
+  .music-album-global-pill,
+  .music-album-score-chip,
+  .music-hero-spec,
+  .music-hero-tag,
+  .music-shelf-count,
+  .studio-telemetry-pill,
+  .trend-chip,
+  .pulse-pill,
+  .pulse-shift-chip,
+  .ut-badge,
+  .ut-tag,
+  .ut-play-tag,
+  .ut-play-stat-chip,
+  .moodm-offset-badge,
+  .moodm-lyrics-source-pill,
+  .artist-v12-explicit-badge,
+  .playlist-auto-pill,
+  .vault-badge,
+  .search-tag-badge
+) {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--px-accent) !important;
+  border: 1px solid var(--px-border) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-family: 'Silkscreen', var(--font-geist-mono), monospace !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.04em !important;
+}
+
+:root[data-moodm-theme="pixel"] .moodm-shell :is(
+  .pixel-edition-kicker,
+  .moodm-eyebrow,
+  .music-kicker,
+  .profile-section-kicker,
+  .stat-label
+) {
+  font-family: 'Silkscreen', var(--font-geist-mono), monospace !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Inputs & Search Bars */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-access) :is(
+  input:not([type="range"]):not([type="checkbox"]),
+  select,
+  textarea,
+  .moodm-hud-search,
+  .music-search-pill,
+  .ut-input,
+  .ut-select
+) {
+  background-color: rgba(9, 13, 14, 0.65) !important;
+  color: var(--px-text) !important;
+  border: 1px solid var(--px-border) !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-access) :is(
+  input:not([type="range"]):not([type="checkbox"]):focus,
+  select:focus,
+  textarea:focus,
+  .moodm-hud-search:focus-within
+) {
+  border-color: var(--px-accent) !important;
+  box-shadow: 0 0 12px rgba(164, 199, 213, 0.20) !important;
+  outline: none !important;
+}
+
+/* Progress Rails & Segmented Pixel Audio Timelines */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) :is(
+  .moodm-progress,
+  .moodm-lyrics-progress,
+  .moodm-widget-progress,
+  .aggregate-meter-track,
+  .metric-vertical-meter,
+  .metric-horizontal-track,
+  .artist-dominance-track,
+  .pulse-bar-track,
+  .weekday-bar-track,
+  .ut-bar-track,
+  .ut-vu-track,
+  .ut-play-tuner-track,
+  .replay-stage-track-rail,
+  .playlist-stage-track-rail
+) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.14) 0 3px, transparent 3px 6px) !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) :is(
+  .timeline-fill,
+  .artist-dominance-fill,
+  .pulse-bar-fill,
+  .ut-bar-fill,
+  .ut-vu-fill,
+  .replay-stage-track-fill,
+  .playlist-stage-track-fill,
+  .moodm-progress > div,
+  .moodm-lyrics-progress > div,
+  .moodm-widget-progress > div
+) {
+  background-color: var(--px-accent) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 12px rgba(164, 199, 213, 0.45) !important;
+}
+
+/* Modern Pixel-Square Range Sliders */
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.10) !important;
+  background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.14) 0 3px, transparent 3px 6px) !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  height: 4px !important;
+  outline: none !important;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid var(--px-accent);
+  box-shadow: 0 0 10px rgba(164, 199, 213, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+:root[data-moodm-theme="pixel"] :is(.moodm-shell, .moodm-widget) input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}

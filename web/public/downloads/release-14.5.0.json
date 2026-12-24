@@ -1,0 +1,14 @@
+{
+    "version":  "14.5.0",
+    "installer":  "Moodm-v14.5.0-Windows.exe",
+    "installer_sha256":  "CA3876BA7D304A4F986A8E100E76FF61ED8C652025BF48526E523EA540EEC711",
+    "package_sha256":  "C9D6D3A04B208295361B79D9465F0ACAE731E8C158F871C0D6C4C3B5AFAC3DA9",
+    "package_bytes":  297191988,
+    "parts":  15,
+    "release_date":  "2026-11-13T06:08:17.7452339Z",
+    "release_notes":  "Moodm v14.5.0 incluye mejoras en Replay, Playlists, Widget Nova y actualización directa desde la app.",
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-11-13T06:08:14.9576470Z",
+    "defender_signature_version":  "1.463.271.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

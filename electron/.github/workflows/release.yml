@@ -1,0 +1,223 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '[0-9]+.[0-9]+.[0-9]+*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Typecheck, Test & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Security Audit (Production Dependencies)
+        run: pnpm audit --prod
+
+      - name: Run TypeScript check and Vitest suite
+        run: pnpm exec tsc -b && pnpm test
+
+      - name: Build production bundle
+        run: pnpm run build
+        env:
+          VITE_WEB_URL: https://moodm.app
+          VITE_ACCOUNTS_URL: https://auth.moodm.app
+          VITE_API_URL: https://api.moodm.app
+          VITE_COVERS_PROXY_URL: https://covers.moodm.app
+
+      - name: Audit built artifacts for secrets and internal strings
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const bad = /(re_FqGL|GOCSPX-|9PWA3I|AIzaSy[0-9A-Za-z_-]{20,}|tryocean\.fun|tryliner\.fun|workers\.dev|supabase|youtubei\/v1|direct_innertube)/i;
+            function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, ent.name);
+                if (ent.isDirectory()) walk(p);
+                else if (/\.(js|cjs|mjs|css|html|json)$/.test(ent.name) && !ent.name.endsWith(".map")) {
+                  const txt = fs.readFileSync(p, "utf8");
+                  const m = txt.match(bad);
+                  if (m) {
+                    console.error("LEAK FOUND:", p, m[0]);
+                    process.exit(1);
+                  }
+                }
+              }
+            }
+            walk("dist");
+            walk("dist-electron");
+            const indexHtml = fs.readFileSync(path.join("dist", "index.html"), "utf8");
+            if (!indexHtml.includes("Content-Security-Policy")) {
+              console.error("MISSING CSP HEADER IN dist/index.html");
+              process.exit(1);
+            }
+            console.log("Artifact and CSP security audit clean.");
+          '
+
+  build-linux:
+    needs: verify
+    name: Build Linux
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Linux packages (AppImage & deb)
+        run: pnpm run electron:build:linux
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VITE_WEB_URL: https://moodm.app
+          VITE_ACCOUNTS_URL: https://auth.moodm.app
+          VITE_API_URL: https://api.moodm.app
+          VITE_COVERS_PROXY_URL: https://covers.moodm.app
+
+      - name: Upload Linux Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: |
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
+
+  build-windows:
+    needs: verify
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Windows installer (NSIS)
+        run: pnpm run electron:build:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VITE_WEB_URL: https://moodm.app
+          VITE_ACCOUNTS_URL: https://auth.moodm.app
+          VITE_API_URL: https://api.moodm.app
+          VITE_COVERS_PROXY_URL: https://covers.moodm.app
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            release/*.exe
+          if-no-files-found: error
+
+  build-macos:
+    needs: verify
+    name: Build macOS
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build macOS packages (DMG & ZIP)
+        run: pnpm run electron:build:mac
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+          VITE_WEB_URL: https://moodm.app
+          VITE_ACCOUNTS_URL: https://auth.moodm.app
+          VITE_API_URL: https://api.moodm.app
+          VITE_COVERS_PROXY_URL: https://covers.moodm.app
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-packages
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish Release
+    needs: [build-linux, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/linux-packages/*.AppImage
+            artifacts/linux-packages/*.deb
+            artifacts/windows-installer/*.exe
+            artifacts/macos-packages/*.dmg
+            artifacts/macos-packages/*.zip
+          fail_on_unmatched_files: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

@@ -1,0 +1,6 @@
+{
+  "name": "@moodm/desktop",
+  "version": "15.0.1",
+  "type": "module",
+  "main": "dist-electron/main.js"
+}

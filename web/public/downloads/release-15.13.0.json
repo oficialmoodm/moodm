@@ -1,0 +1,11 @@
+{
+  "version": "15.13.0",
+  "installer": "Moodm-v15.13.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "292B58F7B053DE1A5DFCF2F90728996A7210550066B9C233447A336AE743DDC9",
+  "package_bytes": 234246103,
+  "parts": 12,
+  "release_date": "2026-12-16T20:55:58.456Z",
+  "release_notes": "Moodm 15.13.0: barrido de palabras GPU clip-path + WAAPI (re-sincronizado solo si |drift| > 40 ms), auto-scroll por translate3d con offsets cacheados y handoff sin salto, soporte PlaybackRate en SMTC sin clamp de 3 s, y overlay opcional de diagnóstico de sincronización (drift, latencia, FPS y long tasks).",
+  "signature": "687ca111db52a3932877f13dcafaa80d61d7595b19a3ff4321c63a140fd0f35cae8d0f5d804f039adaecc145a8b74284990f124ba39be516ce47db8eab776e08"
+}

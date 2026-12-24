@@ -1,0 +1,11 @@
+{
+  "version": "15.8.0",
+  "installer": "Moodm-v15.8.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "C8788CB572A1F8F0D3BBABD5BCAE35433EB22F404C557B6EB6BA35918C948BCA",
+  "package_bytes": 234231647,
+  "parts": 12,
+  "release_date": "2026-12-14T22:41:53.600Z",
+  "release_notes": "Moodm 15.8.0: reconstrucción completa de Replay al estilo Apple Music con fondo aurora liquid-glass reactivo al ritmo, banda sonora dual-deck (previews reales + score cinematográfico), película interactiva de 7 capítulos, anillos circulares de logros y tarjeta final compartible.",
+  "signature": "a42ec056c9cf21692e260929747a8a60870474d35db14df2b7f0063e43bc1b7f2327e781c121cbf0ab9d2b04776aea632f3f769651f039d399d52c7fadbe1d08"
+}

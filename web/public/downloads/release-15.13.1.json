@@ -1,0 +1,11 @@
+{
+  "version": "15.13.1",
+  "installer": "Moodm-v15.13.1-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "EE4D01515937DAD272C87195961E166A4DA2CBBCF5317EE2425073754E0D2DAB",
+  "package_bytes": 234246381,
+  "parts": 12,
+  "release_date": "2026-12-16T22:19:32.058Z",
+  "release_notes": "Moodm 15.13.1: refinamiento del motor de letras (lyricsService, lyricsClock, playbackClock, useLyricsSync y SyncedLyricsView).",
+  "signature": "feed2c3b2afccb61e3a13d9c31448c839432b8527601dec1a2d87af4d6e13b34e714efcf91816cd05434a193850ade588afaa7ca623e0e8f06eab3e8a676fa05"
+}

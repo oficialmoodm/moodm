@@ -1,0 +1,12 @@
+{
+    "version":  "15.0.3",
+    "installer":  "Moodm-v15.0.3-Windows.exe",
+    "installer_sha256":  "5D6FA2641084925C737466A6CA669D63EC0AF2C601831B22A3E4AF54CAB15015",
+    "package_sha256":  "E4CDB555E0890061CFDA0EF9159774AE416281DD4A47EBB21566511DB406F776",
+    "package_bytes":  447142027,
+    "parts":  22,
+    "release_date":  "2026-11-16T04:42:57.5344989Z",
+    "release_notes":  "Moodm v15.0.3 incluye mejoras en Replay, Playlists, Widget Nova y actualización directa desde la app.",
+    "signature":  "NotSigned",
+    "note":  "Package and installer hashes recorded."
+}

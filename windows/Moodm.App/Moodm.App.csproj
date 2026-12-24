@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+<TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion><RootNamespace>Moodm_App</RootNamespace>
+<ApplicationManifest>app.manifest</ApplicationManifest><Platforms>x64</Platforms><PlatformTarget>x64</PlatformTarget><AssemblyName Condition="'$(MoodmPreview)' == 'true'">Moodm.Preview</AssemblyName>
+<RuntimeIdentifier>win-x64</RuntimeIdentifier><UseWinUI>true</UseWinUI><WinUISDKReferences>false</WinUISDKReferences>
+<WindowsPackageType>None</WindowsPackageType><WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+<SelfContained>true</SelfContained><WindowsAppSDKDeploymentManagerInitialize>false</WindowsAppSDKDeploymentManagerInitialize><EnableMsixTooling>true</EnableMsixTooling><PublishTrimmed>false</PublishTrimmed><Version>7.4.0</Version><ApplicationIcon>Assets/moodm.ico</ApplicationIcon></PropertyGroup>
+<ItemGroup><PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
+<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
+<PackageReference Include="NAudio" Version="2.2.1" /><ProjectReference Include="../Moodm.Core/Moodm.Core.csproj" /><Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup><Target Name="CopyXamlResourcesToPublish" AfterTargets="Publish"><ItemGroup><MoodmXamlFiles Include="$(OutputPath)*.xbf;$(OutputPath)*.pri" /></ItemGroup><Copy SourceFiles="@(MoodmXamlFiles)" DestinationFolder="$(PublishDir)" /></Target></Project>
+

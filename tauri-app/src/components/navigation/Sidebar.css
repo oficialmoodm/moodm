@@ -1,0 +1,81 @@
+.official-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100%;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 12px 16px 12px;
+  user-select: none;
+}
+
+.sidebar-top-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-brand {
+  padding: 4px 8px 6px 8px;
+}
+
+.brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.sidebar-nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 450;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  background: transparent;
+  width: 100%;
+}
+
+.sidebar-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+}
+
+.sidebar-menu-btn.active {
+  background-color: var(--surface-2);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.menu-icon {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.sidebar-bottom-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-btn {
+  margin-bottom: 4px;
+}
+
+/* Removed unused tracking and profile styles */

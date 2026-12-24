@@ -1,0 +1,23 @@
+{
+  "name": "moodm-accounts",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "AUTH_URL": "https://moodm-accounts.societext.workers.dev",
+    "WEB_URL": "https://moodm-winui-preview-20260924.societext.workers.dev",
+    "MOODM_FROM_EMAIL": "Moodm <no-reply@moodm.app>",
+    "CORS_ALLOWED_ORIGINS": "https://auth.moodm.app,https://moodm.app,https://mesh.moodm.app,https://moodm-mesh-web.societext.workers.dev,https://moodm-winui-preview-20260924.societext.workers.dev,https://moodm-accounts.societext.workers.dev,http://tauri.localhost,https://tauri.localhost",
+    "MESH_IDENTITY_ENABLED": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moodm-accounts-20260924",
+      "database_id": "737e5b5b-31be-458d-b242-73748b1958c2",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

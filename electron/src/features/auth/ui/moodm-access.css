@@ -1,0 +1,45 @@
+.moodm-access {
+  position: relative;
+  width: 100%; height: 100%; min-height: 0;
+  overflow: hidden; color: #efede6; background: #101110;
+  --color-text-primary: #efede6;
+  --color-text-secondary: #b2b2a9;
+}
+.moodm-access__portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; pointer-events: none; }
+.moodm-access__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,rgba(12,14,13,.9),rgba(12,14,13,.48) 38%,transparent 65%),linear-gradient(0deg,rgba(9,11,10,.85),transparent 24%); }
+.moodm-access__masthead { position: absolute; top: 28px; left: 5.5%; right: 140px; display: flex; align-items: baseline; gap: 25px; z-index: 1; }
+.moodm-access__wordmark { font: 36px Georgia,serif; letter-spacing: -2px; }
+.moodm-access__edition { color: #aaa99f; font-size: 9px; letter-spacing: .16em; }
+.moodm-access__panel { position: absolute; top: 108px; bottom: 87px; left: 5.5%; width: min(390px,43%); overflow: auto; scrollbar-width: thin; padding: 0 18px 8px 0; z-index: 1; }
+.moodm-access__intro { margin-bottom: 25px; }
+.moodm-access__eyebrow { color: #b6b5a7; font-size: 9px; letter-spacing: .2em; }
+.moodm-access__intro p { font: clamp(29px,3.1vw,46px)/1.12 Georgia,serif; letter-spacing: -.035em; margin: 13px 0 0; }
+.moodm-access__intro em { font-weight: normal; color: #c0c1b5; }
+.moodm-access__panel > div.flex { min-height: 0; }
+.moodm-access__form-heading { display: flex; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #ffffff20; color: #aeb0a7; font-size: 11px; }
+.moodm-access__tabs { display: flex; gap: 23px; margin: 0 0 21px; border-bottom: 1px solid #ffffff16; }
+.moodm-access__tabs button { background: transparent; padding: 0 0 11px; color: #999d95; border: 0; border-bottom: 1px solid transparent; font-size: 12px; cursor: pointer; transition: color .18s,border-color .18s; }
+.moodm-access__tabs button.is-active { color: #efede6; border-bottom-color: #d7dac7; }
+.moodm-access h1 { font-family: Georgia,serif; font-size: 25px; font-weight: 400; }
+.moodm-access input { background: transparent; color: #efede6; }
+.moodm-access input:focus { outline-color: #c9cdb7; border-color: #c9cdb7; }
+.moodm-access button:focus-visible { outline: 2px solid #c9cdb7; outline-offset: 4px; }
+.moodm-access__hud { position: absolute; bottom: 0; left: 5.5%; right: 5.5%; height: 65px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ffffff24; font-size: 9px; letter-spacing: .12em; color: #b4b7aa; }
+.moodm-access__hud span { display: flex; align-items: center; gap: 11px; }
+.moodm-access__hud b { font-weight: 400; color: #6f746a; }
+.moodm-access__hud i { width: 5px; height: 5px; background: #b2bd93; border-radius: 50%; }
+@media (max-width: 700px) {
+  .moodm-access__portrait { object-position: 70% center; opacity: .35; }
+  .moodm-access__shade { background: rgba(10,12,10,.6); }
+  .moodm-access__panel { width: auto; left: 8%; right: 8%; padding-right: 8px; }
+  .moodm-access__masthead { left: 8%; }
+  .moodm-access__edition,.moodm-access__hud span:nth-child(2) { display: none; }
+}
+@media (max-height: 680px) {
+  .moodm-access__panel { top: 80px; bottom: 55px; }
+  .moodm-access__intro { margin-bottom: 18px; }
+  .moodm-access__intro p { font-size: 30px; }
+  .moodm-access__hud { height: 43px; }
+  .moodm-access__masthead { top: 17px; }
+}
+.moodm-access__local { margin: 10px 0 16px; align-self: flex-start; background: transparent; border: 0; padding: 0; color: #d4d7c8; cursor: pointer; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }

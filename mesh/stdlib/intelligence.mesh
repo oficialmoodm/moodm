@@ -1,0 +1,67 @@
+// MOODM MESH Standard Library: `intelligence`
+// Capability-gated local History, Pulse, Memory, UNDERTONE v2, and Lyrics contracts.
+//
+// Host intrinsics registered in `mesh-lang::StdlibRegistry` & `mesh-runtime`:
+//   - `intelligence.recordListen(record: ListenRecord) -> Bool`             [requires `history.write`]
+//   - `intelligence.queryPulse(windowDays: Int) -> PulseSummary`             [requires `analysis.read`]
+//   - `intelligence.queryMemory(query: String) -> List<MemoryEntry>`         [requires `analysis.read`]
+//   - `intelligence.queryUndertone(trackId: String) -> Option<UndertoneProfile>` [requires `analysis.read`]
+//   - `intelligence.queryLyrics(trackId: String) -> List<LyricLine>`         [requires `lyrics.read`]
+//
+// Event topics:
+//   - `intelligence.pulseUpdated(PulseSummary)`
+//   - `intelligence.listenRecorded(ListenRecord)`
+
+module intelligence
+
+use music
+
+capability history.write
+capability analysis.read
+capability lyrics.read
+
+record PulseSummary {
+    dominantMood: String,
+    confidence: Float,
+    totalHours: Float,
+    nightRatioPct: Float,
+    disclaimer: String
+}
+
+record MemoryEntry {
+    trackId: String,
+    title: String,
+    artist: String,
+    playCount: Int,
+    totalMs: Int
+}
+
+record UndertoneProfile {
+    trackId: String,
+    bpm: Float,
+    keyLabel: String,
+    mode: String,
+    energyPct: Float,
+    brightnessPct: Float
+}
+
+record LyricLine {
+    timeMs: Int,
+    text: String
+}
+
+fn hasVerifiedPulse(pulse: PulseSummary) -> Bool {
+    pulse.totalHours > 0.0
+}
+
+fn hasMemoryMatches(entries: List<MemoryEntry>) -> Bool {
+    len(entries) > 0
+}
+
+fn hasLyrics(lines: List<LyricLine>) -> Bool {
+    len(lines) > 0
+}
+
+fn listenQualifies(rec: ListenRecord) -> Bool {
+    rec.listenedMs >= 30000 || rec.completed
+}

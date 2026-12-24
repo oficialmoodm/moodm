@@ -1,0 +1,150 @@
+.biblio-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.biblio-cat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.15s ease;
+}
+
+.biblio-cat-card:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--surface-border-light);
+  transform: translateY(-2px);
+}
+
+.biblio-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.biblio-cat-title {
+  font-size: 19px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.biblio-cat-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.artist-showcase-box {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  margin-top: 20px;
+}
+
+.artist-showcase-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.showcase-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.showcase-name {
+  font-size: 38px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.showcase-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: #d1d5db;
+}
+
+.showcase-metrics-bar {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.showcase-metrics-bar div {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-metrics-bar strong {
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.showcase-metrics-bar span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.showcase-history-block {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sh-title {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.sh-desc {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.artist-showcase-media {
+  width: 100%;
+  height: 100%;
+}
+
+.showcase-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .biblio-categories-grid {
+    grid-template-columns: 1fr;
+  }
+  .artist-showcase-box {
+    grid-template-columns: 1fr;
+  }
+  .artist-showcase-media {
+    height: 240px;
+  }
+}

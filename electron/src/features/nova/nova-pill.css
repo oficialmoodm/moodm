@@ -1,0 +1,33 @@
+.nova-pill {
+  --nova-surface: #13171c;
+  --nova-ink: #f5f6f6;
+  --nova-muted: #adb3b8;
+  box-sizing: border-box;
+  width: 100%; height: 100%; max-height: 40px; min-width: 0;
+  position: relative; display: flex; align-items: center; gap: 5px;
+  padding: 3px 6px; overflow: hidden; border-radius: 999px;
+  color: var(--nova-ink); border: 1px solid transparent;
+  background: linear-gradient(130deg, color-mix(in srgb, var(--nova-surface), #73919c 12%), var(--nova-surface) 72%) padding-box,
+    linear-gradient(105deg, #6bc1ff, #24b2ad 44%, #92b39e 89%, #7b9ca5) border-box;
+  box-shadow: 0 0 4px #38c3b038, inset 0 1px 2px #ffffff15;
+  font-family: var(--font-classic, "Segoe UI", sans-serif); user-select: none;
+}
+.nova-pill[data-theme="pure-black"] { --nova-surface: #050607; }
+.nova-pill[data-theme="graphite"] { --nova-surface: #2c3035; }
+.nova-pill[data-theme="titanium"] { --nova-surface: #434953; }
+.nova-pill[data-theme="frost"] { --nova-surface: #e5e9e9; --nova-ink: #191d21; --nova-muted: #515961; }
+.nova-pill .nova-details, .nova-pill .nova-transport > * { border: 0; padding: 0; background: none; color: inherit; }
+.nova-pill button { cursor: pointer; }
+.nova-details { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; text-align: left; }
+.nova-disc { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #090b10; color: #a3c5ca; }
+.nova-disc img { width: 100%; height: 100%; object-fit: cover; }
+.nova-track { min-width: 0; line-height: 1.22; }
+.nova-track strong, .nova-track small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nova-track strong { font-size: 11px; font-weight: 650; }
+.nova-track small { font-size: 9px; color: var(--nova-muted); }
+.nova-transport { display: flex; align-items: center; gap: 2px; flex: none; }
+.nova-transport > * { display: grid; place-items: center; width: 17px; height: 24px; }
+.nova-transport svg { width: 10px; height: 10px; fill: currentColor; }
+.nova-pill [data-action="togglePlay"] { width: 22px; height: 22px; border-radius: 50%; background: var(--nova-ink); color: var(--nova-surface); }
+.nova-pill .nova-seek { position: absolute; bottom: 1px; left: 10%; width: 80%; height: 2px; accent-color: #60cbc4; opacity: .25; cursor: pointer; }
+.nova-pill .nova-seek:focus, .nova-pill .nova-seek:hover { height: 5px; opacity: 1; }

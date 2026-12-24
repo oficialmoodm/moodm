@@ -1,0 +1,22 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+const state = vi.hoisted(() => ({ current: { snapshot: {Tracking:true, Current:null, Observed:null}, error:null, libraryStatus:'ready', sessions:[], favorites:[] } }));
+vi.mock('./state', async (original) => ({...await original<typeof import('./state')>(), useMoodm:()=>state.current, useArtwork:()=>null}));
+vi.mock('@/features/auth/store/authStore', () => ({useAuthStore:()=>null}));
+import { Settings } from './pages';
+let node: HTMLDivElement, root: Root;
+beforeEach(()=>{(globalThis as any).IS_REACT_ACT_ENVIRONMENT=true; node=document.createElement('div'); document.body.append(node); root=createRoot(node);});
+afterEach(async()=>{await act(()=>root.unmount());node.remove();vi.restoreAllMocks();});
+it('navigates original settings sections and sends the tracking command to the local agent', async()=>{
+  const command=vi.fn().mockResolvedValue({Tracking:false}); (window as any).moodmElectron={moodmAgent:command};
+  await act(async()=>root.render(createElement(MemoryRouter,{},createElement(Settings))));
+  const button=(label:string)=>Array.from(node.querySelectorAll('button')).find(b=>b.textContent===label)!;
+  await act(async()=>button('Seguimiento').click());
+  expect(node.textContent).toContain('Detector multimedia');
+  await act(async()=>button('Pausar seguimiento').click());
+  expect(command).toHaveBeenCalledWith('pause-tracking');
+  await act(async()=>button('Spotify').click());
+  expect(node.textContent).toContain('Puente GSMTC de Spotify & Windows');
+});

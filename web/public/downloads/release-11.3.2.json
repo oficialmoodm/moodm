@@ -1,0 +1,14 @@
+{
+    "version":  "11.3.2",
+    "installer":  "Moodm-v11.3.2-Windows.exe",
+    "installer_sha256":  "999221615AAF07ACD772AC1C2F01C84BB09B8ED73FEF5804BF649726BA187A9A",
+    "package_sha256":  "D0193BCBF1E1301C23CA4AE205422223065386A157AA8B46707033E58EBBA8EE",
+    "package_bytes":  297166372,
+    "parts":  15,
+    "release_date":  "2026-11-13T01:55:39.5516125Z",
+    "release_notes":  "Moodm v11.3.2 incluye mejoras en Replay, Playlists, Widget Nova y actualización directa desde la app.",
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-11-13T01:55:36.5393605Z",
+    "defender_signature_version":  "1.463.271.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-24T22:54:27.345Z",
+  "phase": "P0.2 — Empaquetado seguro",
+  "checksums": {
+    "mesh-release-binary": {
+      "path": "mesh/target/release/mesh.exe",
+      "sha256": "de3c50812d8ed3b16bc6693c7db0c0e8b7010ce6079b07155ac30a5b3a3ca919",
+      "sizeBytes": 2334208,
+      "lastModified": "2026-11-24T21:40:20.299Z"
+    },
+    "mesh-deployed-resource": {
+      "path": "C:\\Users\\urite\\AppData\\Local\\Moodm\\App\\resources\\mesh\\mesh.exe",
+      "sha256": "de3c50812d8ed3b16bc6693c7db0c0e8b7010ce6079b07155ac30a5b3a3ca919",
+      "sizeBytes": 2334208,
+      "lastModified": "2026-11-24T21:40:20.299Z"
+    },
+    "mesh-staging-resource": {
+      "path": "work/moodm-v15.0.5-win-unpacked/resources/mesh/mesh.exe",
+      "sha256": "de3c50812d8ed3b16bc6693c7db0c0e8b7010ce6079b07155ac30a5b3a3ca919",
+      "sizeBytes": 2334208,
+      "lastModified": "2026-11-24T21:40:20.299Z"
+    },
+    "app-asar-deployed": {
+      "path": "C:\\Users\\urite\\AppData\\Local\\Moodm\\App\\resources\\app.asar",
+      "sha256": "d5a041a763729b25b27004dc7d0a7e0b4751f8f0bb97d0c64164aee6ddb88ceb",
+      "sizeBytes": 126618719,
+      "lastModified": "2026-11-24T22:52:37.542Z"
+    },
+    "moodm-db-active": {
+      "path": "C:\\Users\\urite\\AppData\\Roaming\\Moodm\\moodm.db",
+      "sha256": "71475582bff5b56b55b61a6bc842b9becdd662af50c906129e3b16a87fa1595f",
+      "sizeBytes": 72990720,
+      "lastModified": "2026-10-21T20:40:19.875Z"
+    }
+  }
+}

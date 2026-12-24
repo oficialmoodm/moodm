@@ -1,0 +1,881 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * MOODM REPLAY — APPLE MUSIC REPLAY EXPERIENCE
+ * Full hub + Full-screen interactive Highlight Reel ("Ver tu Replay").
+ * Zero circles, zero backdrop-filter blur lag, pure GPU-composited motion.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.am-replay-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 8px 32px 96px !important;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+/* ── 1. TOP BAR & PERIOD PILLS ── */
+.am-replay-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.am-replay-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.am-replay-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--replay-c1, #fa233b);
+}
+
+.am-replay-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.am-year-select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  color: #ffffff !important;
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.am-year-select:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.am-year-select option {
+  background: #11131a;
+  color: #ffffff;
+}
+
+.am-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.am-pill-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17) !important;
+  transform: translateY(-1px);
+}
+
+.am-pill-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.am-pill-btn.is-primary {
+  background: #ffffff !important;
+  color: #090b10 !important;
+  font-weight: 700;
+}
+
+.am-pill-btn.is-primary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.am-month-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.am-month-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.am-month-tab:hover {
+  color: #ffffff !important;
+}
+
+.am-month-tab.active {
+  color: #090b10 !important;
+}
+
+.am-month-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  z-index: 0;
+}
+
+.am-month-tab > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 2. APPLE MUSIC REPLAY HERO ("VER TU REPLAY") ── */
+.am-replay-hero {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  padding: clamp(32px, 4.4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  background: rgba(14, 16, 23, 0.56);
+  min-height: 340px;
+}
+
+.am-hero-wash {
+  position: absolute;
+  width: 155%;
+  height: 155%;
+  left: -27%;
+  top: -27%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+.am-hero-wash.wash-1 {
+  opacity: 0.78;
+  animation: amWashDrift1 14s ease-in-out infinite alternate;
+}
+
+.am-hero-wash.wash-2 {
+  opacity: 0.52;
+  animation: amWashDrift2 19s ease-in-out infinite alternate;
+}
+
+@keyframes amWashDrift1 {
+  0%   { transform: translate3d(-6%, -5%, 0); }
+  50%  { transform: translate3d(7%, 4%, 0); }
+  100% { transform: translate3d(-3%, 7%, 0); }
+}
+
+@keyframes amWashDrift2 {
+  0%   { transform: translate3d(7%, 5%, 0); }
+  50%  { transform: translate3d(-7%, -5%, 0); }
+  100% { transform: translate3d(3%, -7%, 0); }
+}
+
+.am-hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.am-hero-eyebrow {
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.am-hero-title {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, Inter, sans-serif !important;
+  font-size: clamp(46px, 6.2vw, 84px) !important;
+  font-weight: 800 !important;
+  line-height: 0.94 !important;
+  letter-spacing: -0.045em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.am-hero-title em {
+  font-family: var(--font-bodoni), 'Bodoni Moda', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  color: var(--replay-c1, #ffffff);
+}
+
+.am-hero-sub {
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  max-width: 500px;
+}
+
+.am-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.am-watch-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: #ffffff !important;
+  color: #090b10 !important;
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.am-watch-replay-btn:hover {
+  transform: scale(1.03);
+  opacity: 0.96;
+}
+
+.am-hero-fan {
+  position: relative;
+  z-index: 2;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.am-fan-card {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.am-fan-card.card-left {
+  transform: translate3d(-64px, 12px, 0) rotate(-9deg) scale(0.88);
+  z-index: 1;
+}
+
+.am-fan-card.card-right {
+  transform: translate3d(64px, 12px, 0) rotate(9deg) scale(0.88);
+  z-index: 1;
+}
+
+.am-fan-card.card-center {
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 3;
+}
+
+.am-hero-fan:hover .am-fan-card.card-left {
+  transform: translate3d(-86px, 8px, 0) rotate(-13deg) scale(0.92);
+}
+
+.am-hero-fan:hover .am-fan-card.card-right {
+  transform: translate3d(86px, 8px, 0) rotate(13deg) scale(0.92);
+}
+
+.am-hero-fan:hover .am-fan-card.card-center {
+  transform: translate3d(0, -6px, 0) scale(1.04);
+}
+
+/* ── 3. MILESTONES ("LOGROS") ── */
+.am-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.am-section-head h2 {
+  font-family: var(--font-geist-sans), Inter, sans-serif !important;
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff;
+  margin: 0;
+}
+
+.am-section-head span {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.am-milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.am-milestone-card {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.am-milestone-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.am-milestone-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.am-milestone-value {
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.am-milestone-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.am-milestone-bar {
+  margin-top: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+}
+
+.am-milestone-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* ── 4. SPOTLIGHT + RANKED LIST (ARTISTS & SONGS) ── */
+.am-spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.45fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.am-spotlight-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.055);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.24s ease;
+}
+
+.am-spotlight-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.am-spotlight-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.44);
+}
+
+.am-spotlight-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.am-spotlight-title {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 4px 0 2px;
+  line-height: 1.12;
+}
+
+.am-spotlight-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.am-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.am-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.16s ease;
+}
+
+.am-rank-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.am-rank-num {
+  width: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.48);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.am-rank-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.am-rank-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.am-rank-info strong {
+  font-size: 14px;
+  font-weight: 650;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.am-rank-info small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.56);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.am-rank-stat {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── 5. ALBUMS SHELF ── */
+.am-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 18px;
+}
+
+.am-album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.am-album-card:hover {
+  transform: translateY(-4px);
+}
+
+.am-album-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+}
+
+.am-album-rank {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(8, 10, 14, 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ── 6. REPLAY PLAYLIST CARD ── */
+.am-playlist-card {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.055);
+  align-items: center;
+}
+
+.am-playlist-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  width: 168px;
+  height: 168px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.am-playlist-input {
+  flex: 1 1 220px;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  color: #ffffff !important;
+  font-size: 13.5px;
+}
+
+.am-playlist-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* ── 7. INSIGHTS (CADENCE + GENRES + PALETTE) ── */
+.am-insights-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.am-insight-card {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.am-row-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 !important;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.am-row-icon-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  transform: scale(1.08);
+}
+
+/* ── 8. FULL-SCREEN HIGHLIGHT REEL OVERLAY ("VER TU REPLAY") ── */
+.am-reel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #07090e;
+  overflow: hidden;
+  user-select: none;
+}
+
+.am-reel-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.am-reel-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 28px 0;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.am-reel-bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.am-reel-bar {
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+.am-reel-bar-fill {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  transform-origin: left center;
+}
+
+.am-reel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.am-reel-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px 48px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.am-reel-slide {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.am-reel-kicker {
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.am-reel-giant {
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: clamp(46px, 8vw, 108px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  margin: 0;
+  max-width: 820px;
+}
+
+.am-reel-subtitle {
+  font-size: clamp(17px, 2vw, 24px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  max-width: 640px;
+}
+
+.am-reel-caption {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+  max-width: 560px;
+}
+
+.am-reel-hero-cover {
+  width: min(260px, 44vw);
+  height: min(260px, 44vw);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56);
+}
+
+.am-reel-podium {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.am-reel-podium-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.am-reel-nav-zone {
+  position: absolute;
+  top: 76px;
+  bottom: 0;
+  width: 18%;
+  z-index: 8;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.am-reel-nav-zone.left {
+  left: 0;
+}
+
+.am-reel-nav-zone.right {
+  right: 0;
+}
+
+.am-reel-summary-card {
+  width: min(100%, 540px);
+  padding: 28px;
+  border-radius: 26px;
+  background: rgba(12, 14, 22, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.54);
+}
+
+.am-reel-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.am-reel-summary-item small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  margin-bottom: 3px;
+}
+
+.am-reel-summary-item strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .am-replay-hero,
+  .am-spotlight-grid,
+  .am-insights-grid,
+  .am-playlist-card {
+    grid-template-columns: 1fr;
+  }
+  .am-milestones-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

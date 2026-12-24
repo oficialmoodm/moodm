@@ -1,0 +1,11 @@
+import { DatabaseSync } from 'node:sqlite';
+import { randomBytes } from 'node:crypto';
+import { writeFileSync, existsSync } from 'node:fs';
+import { getMigrations } from 'better-auth/db/migration';
+import { createAuth } from '../src/auth.ts';
+const database=new DatabaseSync(':memory:');
+const auth=createAuth(database,randomBytes(48).toString('hex'),'http://localhost:8787');
+const migrations=await getMigrations(auth.options);
+writeFileSync('migrations/0001_accounts.sql',await migrations.compileMigrations());
+if (!existsSync('.dev.vars')) writeFileSync('.dev.vars','BETTER_AUTH_SECRET='+randomBytes(48).toString('hex')+'\n');
+console.log('Esquema y secreto local de desarrollo preparados.');

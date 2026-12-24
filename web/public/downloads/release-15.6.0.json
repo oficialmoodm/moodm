@@ -1,0 +1,11 @@
+{
+  "version": "15.6.0",
+  "installer": "Moodm-v15.6.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "267BB979C5638354E49DF04E8B83F2C5CB4B04E717F43FCCEF8B08AB3569AC1D",
+  "package_bytes": 234223838,
+  "parts": 12,
+  "release_date": "2026-12-08T00:40:45.691Z",
+  "release_notes": "Moodm 15.6.0: agente SMTC recompilado con Named Pipe concurrente (4 instancias, timeout 5 s), aislamiento de errores IPC frente al backoff SMTC, eliminación de re-hashing SHA-256 repetitivo de carátulas cada 3 s, protección ante punteros COM reciclados, y lista blanca HTTPS en enlaces externos.",
+  "signature": "13569640699d35f99f9850b56686ad258b7629e7e0ab200d565dc2d77faa204a4baea757c8058d2a016d6f4dc59bf753a5e645bad973524de747bd8827521e08"
+}

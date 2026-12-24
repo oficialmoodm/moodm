@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "position": "center",
+  "size": "standard",
+  "theme": "obsidian",
+  "solidBackground": true,
+  "shortcut": "Control+Shift+N",
+  "autoShowOnPlay": true,
+  "alwaysOnTop": true,
+  "offsetX": 0,
+  "betweenSlot": 1
+}

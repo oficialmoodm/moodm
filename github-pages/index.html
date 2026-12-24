@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>moodm. — Actualizaciones y Preguntas Frecuentes</title>
+    <meta
+      name="description"
+      content="Registro de actualizaciones de Moodm con capturas reales, preguntas frecuentes y comentarios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="./index.html" class="brand">moodm.</a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="./index.html" class="is-active">Actualizaciones</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+          <a href="#comentarios">Comentarios</a>
+          <a href="./soporte.html">Soporte</a>
+        </nav>
+        <a
+          class="nav-cta"
+          href="https://moodm-winui-preview-20260924.societext.workers.dev/descargar"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Descargar v15.13.9
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- PRODUCTO PRIMERO: MOSAICO DE CAPTURAS REALES DE MOODM -->
+      <section class="product-showcase" aria-label="Capturas reales de Moodm">
+        <div class="product-mosaic">
+          <figure class="pm-tile is-main shot-figure">
+            <img src="./assets/screenshots/v15-13-7-replay.jpg" alt="Moodm Replay 2026 con mosaico geométrico" />
+            <figcaption>
+              <span>Replay 2026</span>
+              <span class="zoom-hint">Ampliar</span>
+            </figcaption>
+          </figure>
+          <figure class="pm-tile shot-figure">
+            <img src="./assets/screenshots/v15-13-7-lyrics.jpg" alt="Letras sincronizadas en Moodm" />
+            <figcaption>
+              <span>Letras inmersivas</span>
+              <span class="zoom-hint">Ampliar</span>
+            </figcaption>
+          </figure>
+          <figure class="pm-tile shot-figure">
+            <img src="./assets/screenshots/v15-13-9-connections.jpg" alt="Conexiones y transferencia de playlists en Moodm" />
+            <figcaption>
+              <span>Conexiones y Playlists</span>
+              <span class="zoom-hint">Ampliar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="page-header-row">
+        <h1>Actualizaciones</h1>
+        <span class="page-meta">v15.13.9 · Windows 10/11 y Linux 64 bits</span>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="toolbar" role="region" aria-label="Filtrar actualizaciones">
+        <div class="filter-pills">
+          <button type="button" class="pill-btn is-active" data-release-filter="all">Todas</button>
+          <button type="button" class="pill-btn" data-release-filter="visual">Cambios visuales</button>
+          <button type="button" class="pill-btn" data-release-filter="internal">Parches internos</button>
+        </div>
+        <input
+          id="releaseSearch"
+          class="search-input"
+          type="search"
+          placeholder="Buscar versión o cambio..."
+          aria-label="Buscar en actualizaciones"
+        />
+      </div>
+
+      <!-- HISTORIAL DE VERSIONES -->
+      <section id="actualizaciones" aria-label="Historial de versiones">
+        <div class="releases-list">
+          <!-- v15.13.9 -->
+          <article id="v15-13-9" class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-sage);"></i>
+                  <i class="r" style="background: var(--m-teal);"></i>
+                  <i class="q" style="background: var(--m-terra);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                </div>
+                <span class="ver-code">v15.13.9</span>
+              </div>
+              <span class="release-date">24 dic 2026</span>
+              <span class="kind-label">Cambio visual y funciones</span>
+            </aside>
+            <div class="release-body">
+              <h3>Conexiones multi-app, transferencia de Playlists, Linux nativo y Letras lisas</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Unifica tus plataformas musicales con contador de tiempo por app, añade versión nativa para Linux, acceso por MESH y fondo de Letras liso sin granito.
+              </p>
+              <ul class="release-changes">
+                <li><strong>Conexiones y contador por app:</strong> seguimiento y estadísticas separadas para Spotify, Apple Music, YouTube, YouTube Music, TIDAL, SoundCloud, Deezer y Amazon Music con sus logotipos oficiales.</li>
+                <li><strong>Selector para transferir Playlists:</strong> permite elegir exactamente qué playlists y qué canciones concretas pasar a Moodm desde tu cuenta o mediante enlace público.</li>
+                <li><strong>Reconstrucción de Playlists:</strong> organización renovada de colecciones dentro de Moodm.</li>
+                <li><strong>Versión nativa para Linux (64 bits):</strong> paquetes <code>.deb</code> y <code>.tar.gz</code> con soporte MPRIS2/D-Bus y PulseAudio/PipeWire.</li>
+                <li><strong>Letras sin granito y controles rápidos:</strong> fondo degradado liso, botón Volver, traducción en vivo, pronunciación y ajuste rápido de sincronización.</li>
+                <li><strong>Login por MESH:</strong> acceso con correo y código de 6 dígitos en dispositivo de confianza, y limpieza total de íconos al monograma <code>m.</code>.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-13-9-connections.jpg" alt="Sección Conexiones y selector de playlists en Moodm v15.13.9" loading="lazy" />
+                  <figcaption>
+                    <span>Conexiones (Spotify) y selector de playlists</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v15.13.7 -->
+          <article id="v15-13-7" class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-terra);"></i>
+                  <i style="background: var(--m-olive);"></i>
+                  <i class="r" style="background: var(--m-violet);"></i>
+                  <i class="q" style="background: var(--m-teal);"></i>
+                </div>
+                <span class="ver-code">v15.13.7</span>
+              </div>
+              <span class="release-date">24 dic 2026</span>
+              <span class="kind-label">Cambio visual mayor</span>
+            </aside>
+            <div class="release-body">
+              <h3>Replay 2026 con mosaicos geométricos, Video Replay de 3:00 y Letras estilo Apple Music</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Rediseño completo de Replay anual/mensual y de la vista de Letras a pantalla completa.
+              </p>
+              <ul class="release-changes">
+                <li><strong>Mosaico geométrico por Replay:</strong> generado con tus artistas y portadas del periodo, con selector mensual Ene–Dic y vista de Todo el año.</li>
+                <li><strong>Video Replay de 3:00 a pantalla completa sin HUD:</strong> capítulos musicales dinámicos con figuras animadas y temas de tu Top personal.</li>
+                <li><strong>Letras inmersivas:</strong> portada y controles a la izquierda con versos grandes a la derecha sobre el color de la portada.</li>
+                <li><strong>Estabilidad:</strong> detección SMTC con agente elevado, corrección de pausas inesperadas y ajuste del modal MESH de 6 dígitos.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-13-7-replay.jpg" alt="Replay 2026 en Moodm v15.13.7" loading="lazy" />
+                  <figcaption>
+                    <span>Replay 2026 con mosaico geométrico y Video Replay (3:00)</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-13-7-lyrics.jpg" alt="Letras inmersivas en Moodm v15.13.7" loading="lazy" />
+                  <figcaption>
+                    <span>Letras a pantalla completa adaptadas a la portada</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v15.13.4 -->
+          <article id="v15-13-4" class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-indigo);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                  <i style="background: var(--m-teal);"></i>
+                  <i class="r" style="background: var(--m-indigo);"></i>
+                </div>
+                <span class="ver-code">v15.13.4</span>
+              </div>
+              <span class="release-date">20 dic 2026</span>
+              <span class="kind-label">Parche interno e IA</span>
+            </aside>
+            <div class="release-body">
+              <h3>Conexión NVIDIA Nemotron + MESH + Centro de Auditorías IA</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Integración de IA en Letras y MESH, más corrección del arranque ESM para cargar el historial local.
+              </p>
+              <ul class="release-changes">
+                <li>Auto-calibración continua de sincronización y limpieza prosódica de letras con Nemotron.</li>
+                <li>Centro de Auditorías IA para monitorear MESH, <code>Moodm.Agent</code>, SQLite y errores internos.</li>
+                <li>Eliminado <code>__dirname is not defined</code> en <code>meshBridge.ts</code> y lectura optimizada de pipes.</li>
+              </ul>
+              <div class="internal-note">Parche interno · sin cambios visuales</div>
+            </div>
+          </article>
+
+          <!-- v15.13.3 -->
+          <article class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-teal);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                  <i style="background: var(--m-teal);"></i>
+                </div>
+                <span class="ver-code">v15.13.3</span>
+              </div>
+              <span class="release-date">19 dic 2026</span>
+              <span class="kind-label">Parche interno</span>
+            </aside>
+            <div class="release-body">
+              <h3>Corrección de <code>SQLite Error 10: disk I/O error</code></h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Parche de base de datos para evitar bloqueos y lecturas en cero en Windows.
+              </p>
+              <ul class="release-changes">
+                <li>Migración automática de <code>journal_mode=WAL</code> a <code>journal_mode=TRUNCATE</code> eliminando conflictos de <code>-shm</code>.</li>
+                <li>Configuración de <code>busy_timeout=5000</code> entre Electron y <code>Moodm.Agent</code>.</li>
+              </ul>
+              <div class="internal-note">Parche interno · sin cambios visuales</div>
+            </div>
+          </article>
+
+          <!-- v15.13.0 - v15.13.2 -->
+          <article class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-violet);"></i>
+                  <i class="r" style="background: var(--m-indigo);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                </div>
+                <span class="ver-code">v15.13.0–2</span>
+              </div>
+              <span class="release-date">16–17 dic 2026</span>
+              <span class="kind-label">Motor de Letras</span>
+            </aside>
+            <div class="release-body">
+              <h3>Barrido GPU palabra por palabra, scroll <code>translate3d</code> y diagnóstico</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Optimizaciones a 60 FPS para letras largas y restauración del barrido blanco suave.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v15.13.2:</strong> restaurado el barrido blanco palabra por palabra sin condición de carrera en <code>::after</code>.</li>
+                <li><strong>v15.13.1:</strong> ajuste fino de <code>lyricsClock</code> y <code>playbackClock</code>.</li>
+                <li><strong>v15.13.0:</strong> scroll GPU <code>translate3d</code> con offsets cacheados, soporte de <code>PlaybackRate</code> en SMTC y overlay opcional de diagnóstico.</li>
+              </ul>
+              <div class="internal-note">Parches internos · sin cambios visuales</div>
+            </div>
+          </article>
+
+          <!-- v15.12.0 -->
+          <article class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-sand);"></i>
+                  <i style="background: var(--m-terra);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                </div>
+                <span class="ver-code">v15.12.0</span>
+              </div>
+              <span class="release-date">16 dic 2026</span>
+              <span class="kind-label">Parche interno</span>
+            </aside>
+            <div class="release-body">
+              <h3>Estabilidad del fondo WebGL / Canvas 2D y proxy CORS</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Corrección para que el fondo adaptativo no quede en negro al cambiar de motor gráfico.
+              </p>
+              <ul class="release-changes">
+                <li>Sincronización en vivo del preview con la portada actual y sliders activos en pausa.</li>
+                <li>Proxy CORS ampliado para carátulas sobre <code>http/https</code>.</li>
+              </ul>
+              <div class="internal-note">Parche interno · sin cambios visuales</div>
+            </div>
+          </article>
+
+          <!-- v15.8 - v15.11 -->
+          <article id="v15-11-0" class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-violet);"></i>
+                  <i class="q" style="background: var(--m-rose);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                  <i class="r" style="background: var(--m-terra);"></i>
+                </div>
+                <span class="ver-code">v15.8–11.0</span>
+              </div>
+              <span class="release-date">14–16 dic 2026</span>
+              <span class="kind-label">Replay y reloj PLL</span>
+            </aside>
+            <div class="release-body">
+              <h3>Letras sin recuadro oscuro, reloj <code>LyricsClock</code> PLL y Video Replay</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Unificación de sincronización de letras en un solo reloj y reconstrucción inicial del Video Replay.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v15.11.0:</strong> letras limpias sin caja oscura sobre el fondo y primera versión del Video Replay a pantalla completa.</li>
+                <li><strong>v15.10.0:</strong> un solo reloj <code>LyricsClock</code> PLL, latencia Bluetooth real hasta 400 ms, adelantos separados y signo estándar de <code>[offset:]</code>.</li>
+                <li><strong>v15.8.0 – v15.9.0:</strong> Replay interactivo con música adaptativa, ritmo 24 h y exportación PNG en 9:16, 1:1 y 16:9.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- v15.4 - v15.7 -->
+          <article id="v15-7-0" class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-teal);"></i>
+                  <i style="background: var(--m-sage);"></i>
+                  <i class="r" style="background: var(--m-olive);"></i>
+                  <i style="background: var(--m-teal);"></i>
+                </div>
+                <span class="ver-code">v15.4–7.0</span>
+              </div>
+              <span class="release-date">7–13 dic 2026</span>
+              <span class="kind-label">Idiomas y SMTC</span>
+            </aside>
+            <div class="release-body">
+              <h3>8 idiomas completos, Perfil de Artistas y agente SMTC sin <code>COMException</code></h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Estabilidad profunda del agente en Windows, traducción integral en 8 idiomas y mayor escala en HUD y Letras.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v15.7.0:</strong> traducción completa en 8 idiomas, letras más grandes, HUD ampliado y Perfil de Artistas con vinilo animado.</li>
+                <li><strong>v15.6.0:</strong> <code>Moodm.Agent</code> con 4 Named Pipes concurrentes, eliminación de re-hashing SHA-256 repetitivo y lista blanca HTTPS.</li>
+                <li><strong>v15.5.0:</strong> selector rápido de 8 idiomas en tiempo real.</li>
+                <li><strong>v15.4.0:</strong> fin del bucle de <code>COMException</code>, filtro antisesiones &lt;10 s, índices B-tree en SQLite y reducción de ~189 MB.</li>
+              </ul>
+              <div class="internal-note">Serie centrada en estabilidad, rendimiento e idiomas</div>
+            </div>
+          </article>
+
+          <!-- v15.2 - v15.3 -->
+          <article id="v15-2-0" class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-sand);"></i>
+                  <i class="q" style="background: var(--m-terra);"></i>
+                  <i style="background: var(--m-rose);"></i>
+                  <i style="background: var(--m-sand);"></i>
+                </div>
+                <span class="ver-code">v15.2–3.0</span>
+              </div>
+              <span class="release-date">4–7 dic 2026</span>
+              <span class="kind-label">Pulse, Widget y Avisos</span>
+            </aside>
+            <div class="release-body">
+              <h3>Paisaje emocional Pulse, Centro de Notificaciones, Widget blur y llave Ed25519</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Diario emocional, sistema de avisos integrados y refuerzo criptográfico del actualizador.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v15.3.0:</strong> diario Pulse, limpieza de anuncios y etiquetas Deluxe, velocidad 0.75×–1.5×, cola en vivo y exportación CSV UTF-8.</li>
+                <li><strong>v15.2.8:</strong> rotación oficial de la llave Ed25519 para actualizaciones automáticas.</li>
+                <li><strong>v15.2.5 – v15.2.7:</strong> barra de reproducción con color dinámico de portada y correcciones del actualizador in-app.</li>
+                <li><strong>v15.2.0 – v15.2.4:</strong> Centro de Notificaciones, 32 marcos 3D de perfil y Widget Nova con fondo blur y letras sílaba por sílaba.</li>
+              </ul>
+              <div class="internal-note">Actualizaciones incrementales de ecosistema</div>
+            </div>
+          </article>
+
+          <!-- v15.0.2 - v15.0.4 -->
+          <article id="v15-0-2" class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-olive);"></i>
+                  <i style="background: var(--m-sage);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                  <i class="r" style="background: var(--m-olive);"></i>
+                </div>
+                <span class="ver-code">v15.0.2–4</span>
+              </div>
+              <span class="release-date">16–18 nov 2026</span>
+              <span class="kind-label">Pixel Edition</span>
+            </aside>
+            <div class="release-body">
+              <h3>Moodm Pixel Edition 256px, Master Console y contador monotónico</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Modo estético opcional en Pixel Art HD, seguido de mejoras en Canciones y Letras v2.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v15.0.2:</strong> Pixel Edition a 256 píxeles con paletas Midnight, Warm CRT, Moss y Mono, portadas pixel art y recuperación por código.</li>
+                <li><strong>v15.0.3 – v15.0.4:</strong> Master Console en Canciones, vista previa sonora en álbumes y motor de letras v2.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-0-2-pixel.png" alt="Moodm Pixel Edition v15.0.2" loading="lazy" />
+                  <figcaption>
+                    <span>Moodm Pixel Edition 256px</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v15.0.1 -->
+          <article class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i class="q" style="background: var(--m-sage);"></i>
+                  <i style="background: var(--m-sand);"></i>
+                  <i style="background: var(--m-teal);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                </div>
+                <span class="ver-code">v15.0.1</span>
+              </div>
+              <span class="release-date">15 nov 2026</span>
+              <span class="kind-label">Cambio visual</span>
+            </aside>
+            <div class="release-body">
+              <h3>Ventana sin bordes, paletas cromáticas y bienvenidas de MŌ</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Eliminación del borde superior, paletas de personalización y guías interactivas de MŌ.
+              </p>
+              <ul class="release-changes">
+                <li>Ventana principal y vista de Letras sin bordes superiores intrusivos.</li>
+                <li>Personalización con paletas Salvia, Pizarra, Lavanda, Arcilla y Perla.</li>
+                <li>Bienvenidas de MŌ por sección y nuevas medallas en Perfil.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-0-1-lyrics.png" alt="Letras sin bordes v15.0.1" loading="lazy" />
+                  <figcaption>
+                    <span>Letras sin bordes con MŌ</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-0-1-settings.png" alt="Configuración y paletas v15.0.1" loading="lazy" />
+                  <figcaption>
+                    <span>Configuración y paletas</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-0-1-profile.png" alt="Perfil y medallas v15.0.1" loading="lazy" />
+                  <figcaption>
+                    <span>Perfil y medallas</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v15.0.0 -->
+          <article class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-teal);"></i>
+                  <i class="r" style="background: var(--m-sage);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                  <i class="q" style="background: var(--m-olive);"></i>
+                </div>
+                <span class="ver-code">v15.0.0</span>
+              </div>
+              <span class="release-date">14 nov 2026</span>
+              <span class="kind-label">Generación PULSE</span>
+            </aside>
+            <div class="release-body">
+              <h3>Música y Álbumes con métrica 1–10 y Bóveda cifrada <code>.moodm</code></h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Estreno de la generación PULSE con espacio dedicado a Música, Álbumes y calificación personal.
+              </p>
+              <ul class="release-changes">
+                <li>Rediseño completo de Música y Álbumes con métrica animada 1–10 por pista.</li>
+                <li>Bóveda cifrada <code>.moodm</code> y mejoras de seguridad.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v15-0-0-music.png" alt="Música y Álbumes en v15.0.0" loading="lazy" />
+                  <figcaption>
+                    <span>Música, Álbumes y métrica 1–10</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v10 - v14.5 -->
+          <article id="v14-5-0" class="release-card" data-kind="visual">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-plum);"></i>
+                  <i style="background: var(--m-teal);"></i>
+                  <i class="r" style="background: var(--m-sand);"></i>
+                  <i style="background: var(--m-indigo);"></i>
+                </div>
+                <span class="ver-code">v10–14.5</span>
+              </div>
+              <span class="release-date">oct – nov 2026</span>
+              <span class="kind-label">Fundación visual</span>
+            </aside>
+            <div class="release-body">
+              <h3>Inicio, Estadísticas y matriz de ritmo horario</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Arquitectura de escritorio con monitor activo en segundo plano, estadísticas detalladas y clasificación de géneros.
+              </p>
+              <ul class="release-changes">
+                <li><strong>v14.5.0:</strong> evolución de tiempo, anillo de géneros, matriz semanal de horas y actualización directa desde la app.</li>
+                <li><strong>v10.0.0 – v11.3.2:</strong> pantalla de Inicio con pista activa, letras en vivo, clasificación de géneros y Widget Nova.</li>
+              </ul>
+              <div class="shots-grid">
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v14-5-0-stats.png" alt="Estadísticas en Moodm v14.5.0" loading="lazy" />
+                  <figcaption>
+                    <span>Estadísticas y matriz horaria</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/v11-home.png" alt="Inicio de Moodm v11" loading="lazy" />
+                  <figcaption>
+                    <span>Inicio con monitor activo y géneros</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+                <figure class="shot-figure">
+                  <img src="./assets/screenshots/moodm-hero.png" alt="Moodm en escritorio" loading="lazy" />
+                  <figcaption>
+                    <span>Moodm escritorio en vivo</span>
+                    <span class="zoom-hint">Ampliar</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- v7.2 - v7.4 -->
+          <article id="v7-2-0" class="release-card" data-kind="internal">
+            <aside class="release-rail">
+              <div class="release-ver-line">
+                <div class="mini-mosaic" aria-hidden="true">
+                  <i style="background: var(--m-rose);"></i>
+                  <i style="background: var(--m-terra);"></i>
+                  <i style="background: var(--m-plum);"></i>
+                  <i style="background: var(--m-rose);"></i>
+                </div>
+                <span class="ver-code">v7.2–7.4</span>
+              </div>
+              <span class="release-date">2026</span>
+              <span class="kind-label">Base inicial</span>
+            </aside>
+            <div class="release-body">
+              <h3>Primeros paquetes instalables y motor local de sesiones</h3>
+              <p class="release-what">
+                <strong>Qué es:</strong> Primeras compilaciones de Moodm Desktop con SQLite local y captura SMTC en Windows.
+              </p>
+              <div class="internal-note">Compilaciones iniciales · sin capturas de archivo</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section id="preguntas" class="section-block" aria-label="Preguntas frecuentes">
+        <div class="section-heading-row">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+          <input
+            id="faqSearch"
+            class="search-input"
+            type="search"
+            placeholder="Buscar pregunta (replay, letras, spotify)..."
+            aria-label="Buscar preguntas frecuentes"
+          />
+        </div>
+
+        <div class="faq-controls">
+          <button type="button" class="pill-btn is-active" data-faq-cat="all">Todas</button>
+          <button type="button" class="pill-btn" data-faq-cat="replay">Replay</button>
+          <button type="button" class="pill-btn" data-faq-cat="letras">Letras</button>
+          <button type="button" class="pill-btn" data-faq-cat="conexiones">Conexiones</button>
+          <button type="button" class="pill-btn" data-faq-cat="cuenta">Cuenta y MESH</button>
+          <button type="button" class="pill-btn" data-faq-cat="sistema">Windows y Linux</button>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" data-cat="replay" open>
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Replay</span> ¿Cómo veo mi Replay y cuándo me aparece?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Entra a <strong>Replay</strong> en la barra lateral izquierda. Moodm genera tu Replay con tus escuchas reales cada mes (Ene–Dic) y en Todo el año sin esperar a diciembre.
+              Desde ahí ves tu mosaico geométrico y puedes pulsar <strong>Ver video Replay (3:00)</strong> para abrir el video interactivo a pantalla completa con música.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="replay">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Replay</span> ¿Por qué mi Replay sale vacío o con menos canciones?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Moodm registra únicamente reproducciones de más de <strong>10 segundos</strong> para filtrar saltos rápidos y anuncios.
+              Comprueba que Moodm estuvo abierto en segundo plano mientras sonaba tu música y que <code>Moodm.Agent</code> (Windows) o <code>playerctl</code>/MPRIS2 (Linux) esté activo.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="letras">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Letras</span> ¿Cómo corrijo si la letra se adelanta o atrasa (o con Bluetooth)?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              En <strong>Letras</strong> pulsa <strong>Sincronizar</strong>. Puedes ajustar al instante con <code>-0.5s</code>, <code>-0.1s</code>, <code>0</code>, <code>+0.1s</code> y <code>+0.5s</code>, calibrar latencia Bluetooth hasta 400 ms o activar la auto-sincronización inteligente.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="letras">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Letras</span> ¿Cómo activo traducción, pronunciación o regreso atrás en Letras?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              En la parte superior de <strong>Letras</strong> tienes <strong>← Volver</strong>, el selector de <strong>Traducción</strong> por idioma y el interruptor de <strong>Pronunciación</strong>. El fondo se adapta automáticamente a la portada en un degradado liso sin granito.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="conexiones">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Conexiones</span> ¿Cómo transfiero mis playlists de Spotify, Apple Music o YouTube?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Abre <strong>Conexiones</strong>, entra a la plataforma e inicia sesión oficial o pega el enlace de una playlist pública. En el selector marca o desmarca las playlists y canciones que quieras y pulsa <strong>Transferir a Moodm</strong>.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="conexiones">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Conexiones</span> ¿Cómo mide Moodm el tiempo que uso en cada aplicación?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Lee el origen multimedia del sistema operativo (SMTC en Windows y MPRIS2/D-Bus en Linux), separando automáticamente tiempo, reproducciones, top canciones y top artistas por plataforma.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="conexiones">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Conexiones</span> ¿Por qué YouTube se abre en mi navegador externo?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Google bloquea inicios de sesión embebidos en ventanas de escritorio. Moodm abre YouTube / YouTube Music en tu navegador del sistema y te permite importar cualquier playlist pegando su enlace en Conexiones.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="cuenta">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">MESH</span> ¿Cómo inicio sesión sin contraseña con MESH?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Elige <strong>Iniciar sesión con MESH</strong>, escribe tu correo y aprueba el código de 6 dígitos desde tu dispositivo de confianza. También puedes usar Moodm sin cuenta en modo local.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="cuenta">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Seguridad</span> Windows muestra «Windows protegió su PC» (SmartScreen), ¿es normal?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Sí, por ser una beta independiente sin firma Authenticode comercial. Si lo descargaste de la web oficial, pulsa <strong>Más información → Ejecutar de todas formas</strong> y verifica el archivo con <code>Get-FileHash Moodm-v15.13.9-Windows.exe -Algorithm SHA256</code>.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="sistema">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Linux</span> ¿Cómo instalo Moodm en Linux?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Descarga <code>moodm_15.13.9_amd64.deb</code> para Ubuntu/Debian/Mint (<code>sudo apt install ./moodm_15.13.9_amd64.deb</code>) o <code>Moodm-v15.13.9-Linux-x64.tar.gz</code> para otras distros. Se recomienda <code>playerctl</code> para detección en tiempo real.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="sistema">
+            <summary>
+              <span class="faq-q-left"><span class="faq-cat">Updates</span> ¿Cómo actualizo Moodm cuando sale una versión nueva?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              Entra a <strong>Ajustes → Actualizaciones</strong> y pulsa <strong>Buscar actualización</strong>. La app verifica la firma Ed25519 antes de instalar.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CAJA DE COMENTARIOS -->
+      <section id="comentarios" class="section-block" aria-label="Caja de comentarios">
+        <div class="split-form-row">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 12px;">Comentarios</h2>
+            <p style="margin: 0; color: var(--text-muted);">
+              Deja preguntas, sugerencias o comentarios sobre cualquier actualización. Más adelante se conectará al servidor comunitario.
+            </p>
+          </div>
+
+          <div>
+            <div class="status-note">
+              Vista previa local activa: tus comentarios de prueba se guardan en este navegador hasta conectar el backend público.
+            </div>
+
+            <form id="commentsForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="commentAuthor">Nombre o usuario</label>
+                  <input id="commentAuthor" type="text" placeholder="@tu_usuario" maxlength="48" />
+                </div>
+                <div class="field">
+                  <label for="commentTopic">Tema</label>
+                  <select id="commentTopic">
+                    <option value="Pregunta">Pregunta sobre la app</option>
+                    <option value="Opinión">Opinión de una actualización</option>
+                    <option value="Sugerencia">Sugerencia</option>
+                    <option value="Reporte">Reporte</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 16px;">
+                <label for="commentBody">Comentario</label>
+                <textarea id="commentBody" placeholder="Escribe tu comentario..." required></textarea>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <button type="submit" class="btn-primary">Publicar comentario</button>
+                <span id="commentStatus" style="font-size: 14px; color: var(--text-dim);">
+                  <a href="./soporte.html#ayuda" style="color: var(--text); text-decoration: underline;">Ir a Soporte →</a>
+                </span>
+              </div>
+            </form>
+
+            <div id="commentsFeed" class="comments-feed" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-bar">
+          <span id="lightboxCaption"></span>
+          <button id="lightboxClose" type="button" class="btn-secondary">Cerrar (Esc)</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div><strong style="color: var(--text);">moodm.</strong></div>
+        <div class="footer-links">
+          <a href="./index.html">Actualizaciones</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+          <a href="./soporte.html">Soporte</a>
+          <a href="https://github.com/ulices67/moodm" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://moodm-winui-preview-20260924.societext.workers.dev/descargar" target="_blank" rel="noopener noreferrer">Descargas</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

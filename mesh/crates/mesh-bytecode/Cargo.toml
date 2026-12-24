@@ -1,0 +1,8 @@
+[package]
+name = "mesh-bytecode"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mesh-core = { path = "../mesh-core" }
+mesh-lang = { path = "../mesh-lang" }

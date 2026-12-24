@@ -1,0 +1,11 @@
+{
+  "version": "15.3.0",
+  "installer": "Moodm-v15.3.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "82EF0550DAD85255DA9C1654F124A4B2AA252EC1EEC711B4D79D960F27224186",
+  "package_bytes": 364278934,
+  "parts": 18,
+  "release_date": "2026-12-07T03:41:14.808Z",
+  "release_notes": "Moodm 15.3.0 · PULSE: paisaje emocional con diario persistente y mezclas Mood Shift sin duplicados, saneamiento automático de anuncios y ediciones Deluxe en biblioteca y estadísticas, reproductor con velocidad 0.75×–1.5× y cola en vivo, exportación CSV UTF-8 y mejoras integrales de rendimiento y accesibilidad.",
+  "signature": "3061d0ad4d57e4648da8dd854f44f57c7ae0fb77cd52ffc50a245a2aa68b3a8ac7db73986cd3e77ae5c9d7636b79e7bf35cfd694dec25de77fdd720fb0a7ab0e"
+}

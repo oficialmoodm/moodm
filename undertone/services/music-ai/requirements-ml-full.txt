@@ -1,0 +1,13 @@
+# Dependencias ML Pesadas (recomendado ejecutar en Python 3.11 + Docker/GPU)
+-r requirements.txt
+librosa>=0.10.2
+soundfile>=0.12.1
+torch>=2.2.0
+torchaudio>=2.2.0
+demucs>=4.0.1
+transformers>=4.41.0
+huggingface_hub>=0.23.0
+basic-pitch>=0.4.0
+crepe>=0.0.16
+celery[redis]>=5.4.0
+redis>=5.0.0

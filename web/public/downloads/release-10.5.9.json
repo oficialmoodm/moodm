@@ -1,0 +1,11 @@
+﻿{
+    "version":  "10.5.9",
+    "installer":  "Moodm-v10.5.9-Windows.exe",
+    "installer_sha256":  "995056A3B4AF0A134C9EE178044998A77298150FB7BD7C91D77100B739296CE9",
+    "package_sha256":  "75053897DD45F59834CF9006E6A29516179E852A24970143CD6FE04650DF762C",
+    "parts":  13,
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-11-05T06:23:12.2448559Z",
+    "defender_signature_version":  "1.463.125.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

@@ -1,0 +1,14 @@
+{
+    "version":  "15.13.4",
+    "installer":  "Moodm-v15.13.4-Windows.exe",
+    "installer_sha256":  "8CC46D50677091AE2EF480B94F4EE14B5F3CC8FCB7A9FC741B1B7EE095F5505E",
+    "package_sha256":  "E5D540B9F977C4A3F106D4477D2735A01E81F2F50C5CDD85AA2F14EAC4E883DD",
+    "package_bytes":  234907292,
+    "parts":  12,
+    "release_date":  "2026-12-20T04:28:53.2455257Z",
+    "release_notes":  "# Moodm v15.13.4\n\n- **NVIDIA Nemotron 3.5 Lightning conectado a Letras, MESH y Monolith:** auto-calibración continua de sincronización, limpieza/prosodia de letras y modo profesor Monolith × Nemotron.\n- **Centro de Auditorías IA (cuenta personal):** monitoreo en vivo de MESH, `Moodm.Agent`, SQLite y excepciones internas con reportes listos para enviar a Antigravity.\n- **Corrección crítica de arranque ESM (`meshBridge.ts`) y carga de historial:** eliminado `ReferenceError: __dirname is not defined`, fallback robusto en `readLocalLibrary` y lectura `Buffer[]` optimizada en `queryPipe`.\n",
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-12-20T04:28:48.8471452Z",
+    "defender_signature_version":  "1.467.78.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

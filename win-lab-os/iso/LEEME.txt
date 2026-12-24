@@ -1,0 +1,2 @@
+Coloca aquí tu ISO oficial de Windows 10/11 (descargada desde Microsoft).
+La ISO personalizada WinLabOS.iso también se generará por defecto en esta carpeta.

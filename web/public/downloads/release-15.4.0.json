@@ -1,0 +1,11 @@
+{
+  "version": "15.4.0",
+  "installer": "Moodm-v15.4.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "2FAB5EC4ED0CA6F55B55551473C8381D9278C51205E2003CF923D0E7B3C3E4C1",
+  "package_bytes": 234201857,
+  "parts": 12,
+  "release_date": "2026-12-07T22:02:41.551Z",
+  "release_notes": "Moodm 15.4.0: eliminación del bucle COMException en Moodm.Agent con suscripción por eventos SMTC y backoff exponencial, filtro antisesiones fantasma (<10 s), índices B-tree en SQLite, sandbox y backgroundThrottling activos en Electron con pausa automática de animaciones en segundo plano, y reducción de ~189 MB en recursos del paquete.",
+  "signature": "39eae2e1bc0a087daa567456e4c3306cf212f4d650c2a544ede850668d34e6358949da99bb9dbcdea9ecf1c0d528552d8a3f004b85d7f9b5717c64b02b149d04"
+}

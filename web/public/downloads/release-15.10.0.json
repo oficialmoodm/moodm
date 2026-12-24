@@ -1,0 +1,11 @@
+{
+  "version": "15.10.0",
+  "installer": "Moodm-v15.10.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "3F73B5FD0370C7F9AF25AF1964DC05177EC7941B7F38C309E9487A94B3F55FAD",
+  "package_bytes": 234242564,
+  "parts": 12,
+  "release_date": "2026-12-16T18:33:52.715Z",
+  "release_notes": "Moodm 15.10.0: motor de letras unificado sobre un solo LyricsClock PLL compartido para Apple Sync, InlineLyrics y RightDrawer — slew suave en audio, latencia Bluetooth real hasta 400 ms, adelantos separados (120 ms línea / 0 ms palabras), sin voiceSync forzado, re-tick instantáneo al mover la barra en pausa, filas memoizadas sin --progress heredado ni mask-image en scroll, cadencia prosódica y signo estándar de [offset:] en LRC.",
+  "signature": "8a8f1444d408ed5ff1432382466bbae7cb3408b430eace437ffec7258bf0b41ae417fd35ed633d320b44f7c453bb350765ea7aaf41432c0232fc6b3cf956a60e"
+}

@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-24T21:47:37.753Z",
+  "algorithm": "SHA-256",
+  "artifacts": {
+    "mesh.exe": {
+      "path": "C:\\Users\\urite\\Documents\\Codex\\2026-09-23\\s-yo-lo-construir-a-como\\outputs\\moodm\\mesh\\target\\release\\mesh.exe",
+      "sha256": "de3c50812d8ed3b16bc6693c7db0c0e8b7010ce6079b07155ac30a5b3a3ca919",
+      "sizeBytes": 2334208,
+      "lastModified": "2026-11-24T21:40:20.299Z"
+    },
+    "dist-electron/main.js": {
+      "path": "C:\\Users\\urite\\Documents\\Codex\\2026-09-23\\s-yo-lo-construir-a-como\\outputs\\moodm\\electron\\dist-electron\\main.js",
+      "sha256": "bb9bc69d2f59d102b66080c820a644b949fc52500f1062a225996bd16d532247",
+      "sizeBytes": 636807,
+      "lastModified": "2026-11-24T21:47:17.288Z"
+    },
+    "dist-electron/preload.cjs": {
+      "path": "C:\\Users\\urite\\Documents\\Codex\\2026-09-23\\s-yo-lo-construir-a-como\\outputs\\moodm\\electron\\dist-electron\\preload.cjs",
+      "sha256": "f20b861909f83677837fabfe1271805694e38f42be4a46bf95ebf8136f284007",
+      "sizeBytes": 10631,
+      "lastModified": "2026-11-24T21:47:17.320Z"
+    },
+    "dist/index.html": {
+      "path": "C:\\Users\\urite\\Documents\\Codex\\2026-09-23\\s-yo-lo-construir-a-como\\outputs\\moodm\\electron\\dist\\index.html",
+      "sha256": "e28748abb817410a3478d78f6aac9f7795816d7a26a1c205613b7b71c54f8f76",
+      "sizeBytes": 1926,
+      "lastModified": "2026-11-24T21:47:16.772Z"
+    },
+    "installed-app.asar": {
+      "path": "C:\\Users\\urite\\AppData\\Local\\Moodm\\App\\resources\\app.asar",
+      "sha256": "16e89d5d240e7b7365cbc829dfe2841ee5f320255624374afc33840bfd51cf0d",
+      "sizeBytes": 126618656,
+      "lastModified": "2026-11-24T21:13:16.989Z"
+    }
+  }
+}

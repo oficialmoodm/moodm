@@ -1,0 +1,43 @@
+Moodm Desktop — Third-Party Software Notices and Licenses
+Copyright (c) 2026 Moodm
+
+This application is licensed to end users under the Moodm Terms of Service and applicable
+open-source component licenses listed below. Nothing in this file grants permission to
+extract credentials, bypass authentication controls, or redistribute third-party copyrighted media.
+
+================================================================================
+1. Weak Copyleft Components (Source Disclosure & Replacement Notice)
+================================================================================
+
+- @coderline/alphatab (MPL-2.0 — Mozilla Public License 2.0)
+  Used for tablature/score engraving and rendering in UNDERTONE.
+  Modifications to MPL-2.0 covered files must remain available under MPL-2.0:
+  https://www.mozilla.org/en-US/MPL/2.0/
+
+- soundtouchjs (LGPL-2.1 — GNU Lesser General Public License v2.1)
+  Used for time-stretching / pitch-shifting DSP processing.
+  Pursuant to LGPL-2.1, users are permitted to replace or relink compatible
+  versions of this library in accordance with:
+  https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+================================================================================
+2. Commercial / Standard Proprietary Tooling Licenses
+================================================================================
+
+- gsap (GreenSock Standard License — https://gsap.com/standard-license/)
+  Used exclusively for client UI transitions in accordance with GreenSock
+  standard end-product usage terms (resale as an animation library/template prohibited).
+
+================================================================================
+3. Permissive Open-Source Dependencies (MIT / BSD / Apache-2.0 / ISC)
+================================================================================
+
+- Electron, Chromium, Node.js (MIT / BSD)
+- React, React DOM, React Router (MIT)
+- Vite, Vitest, Zustand, Framer Motion, Lottie-Web (MIT)
+- Lucide React, MingCute Icons, Solar Icons (MIT / ISC / Apache-2.0)
+- @tanstack/react-virtual, electron-updater, tar, @braccato/core (MIT / BSD-2-Clause)
+- @noble/ciphers (MIT)
+
+Full license texts for npm dependencies are shipped in node_modules package
+manifests or available at https://spdx.org/licenses/.

@@ -1,0 +1,67 @@
+{
+  "document": "MOODM — REPLAY & PLAYLISTS TEASER",
+  "version": "2026.1",
+  "canvasSize": {
+    "vertical": [
+      1080,
+      1920
+    ],
+    "horizontal": [
+      1920,
+      1080
+    ]
+  },
+  "fps": 24,
+  "durationSeconds": 35,
+  "palette": {
+    "negroEditorial": "#0D0D0D",
+    "grafito": "#383838",
+    "marfil": "#E9E5DE"
+  },
+  "typography": {
+    "editorialSerif": "Cormorant Garamond / Georgia",
+    "uiSans": "Inter / Segoe UI"
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "file": "01_Apertura_Todo_lo_que_escuchaste.png",
+      "timecode": 4.1
+    },
+    {
+      "frame": 2,
+      "file": "02_Memoria_Collage_Portadas.png",
+      "timecode": 5.8
+    },
+    {
+      "frame": 3,
+      "file": "03_Logotipo_Replay_2026.png",
+      "timecode": 11.8
+    },
+    {
+      "frame": 4,
+      "file": "04_Tarjetas_Estadisticas_Replay.png",
+      "timecode": 14.2
+    },
+    {
+      "frame": 5,
+      "file": "05_Transicion_Replay_a_Playlists.png",
+      "timecode": 18.2
+    },
+    {
+      "frame": 6,
+      "file": "06_Tres_Playlists_Portadas.png",
+      "timecode": 21.8
+    },
+    {
+      "frame": 7,
+      "file": "07_Interfaz_Completa_Moodm.png",
+      "timecode": 25.0
+    },
+    {
+      "frame": 8,
+      "file": "08_Cierre_Proximamente_Moodm.png",
+      "timecode": 32.2
+    }
+  ]
+}

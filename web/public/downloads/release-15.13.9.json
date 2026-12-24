@@ -1,0 +1,11 @@
+{
+  "version": "15.13.9",
+  "installer": "Moodm-v15.13.9-Windows.exe",
+  "installer_sha256": "04EE9302FC595C0EC30D4DF6AD49BB678B25C0E585BEFF714B0087D12998B1A9",
+  "package_sha256": "E7D0D0F9170AD03DFB581A6B5EB98691EBDBAB7FFA2691D8F103470A66DF06E8",
+  "package_bytes": 235106683,
+  "parts": 12,
+  "release_date": "2026-12-24T19:49:13.463Z",
+  "release_notes": "Moodm 15.13.9: Reconstrucción completa de Playlists, nueva sección Conexiones con integración oficial de Spotify (OAuth PKCE + importación de playlists y selector de canciones), YouTube/YouTube Music, Apple Music y contador de tiempo por aplicación, versión nativa para Linux (.deb y .tar.gz con soporte MPRIS2) y corrección del servidor de descargas del instalador de Windows.",
+  "signature": "2fdeb15f04d5528eb2297d977c5baed7e1bebd5a3a267e30195d5ec57150b370b8d8e250cb0d513ac07f85c4d596216ff964533434c337b1fcdb543be6120909"
+}

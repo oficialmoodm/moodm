@@ -1,0 +1,5 @@
+import {readdir,readFile,stat} from "node:fs/promises";import path from "node:path";
+const base=path.resolve("out");const failures=[];let pages=0,links=0;
+async function exists(p){try{return (await stat(p)).isFile()}catch{return false}}
+async function walk(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await walk(file);else if(file.endsWith(".html")){pages++;const html=await readFile(file,"utf8");if(!/<title>.+?<\/title>/.test(html))failures.push("Missing title: "+file);for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const value=match[1].split(/[?#]/)[0];if(!value.startsWith("/")||value.startsWith("//"))continue;links++;const target=path.join(base,decodeURIComponent(value));if(!await exists(target)&&!await exists(path.join(target,"index.html")))failures.push(path.relative(base,file)+" -> "+value);}}}}
+await walk(base);console.log(JSON.stringify({pages,links,failures},null,2));if(failures.length)process.exit(1);

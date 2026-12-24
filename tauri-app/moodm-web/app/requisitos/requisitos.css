@@ -1,0 +1,66 @@
+.req-table-card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.req-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 14px;
+}
+
+.req-row:last-child {
+  border-bottom: none;
+}
+
+.req-label {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.req-val {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.req-val strong {
+  color: #ffffff;
+}
+
+.req-cta-box {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border-light);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.req-cta-title {
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.req-cta-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .req-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 24px;
+  }
+  .req-cta-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}

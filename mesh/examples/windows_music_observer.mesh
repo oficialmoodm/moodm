@@ -1,0 +1,71 @@
+// MOODM MESH Reference Example 1: Windows Music Observer
+// Observes Windows GSMTC media sessions (`media.observe`), normalizes track identity,
+// and emits canonical `music.trackChanged`, `music.playbackChanged`, and qualified-listen events.
+
+module moodm.windows_observer
+
+use windows
+use music
+
+capability media.observe
+
+stream activeSource: String = "none"
+
+fn toTrack(ev: SessionEvent) -> Track {
+    let id = music.computeTrackId(ev.title, ev.artist, ev.album)
+    Track {
+        id: id,
+        title: ev.title,
+        artist: ev.artist,
+        album: ev.album,
+        durationMs: ev.durationMs
+    }
+}
+
+fn qualifiesForHistory(ev: SessionEvent) -> Bool {
+    if len(ev.title) == 0 {
+        false
+    } else {
+        ev.positionMs >= 30000 || (ev.durationMs > 0 && ev.positionMs * 100 >= ev.durationMs * 80)
+    }
+}
+
+on windows.sessionChanged(ev: SessionEvent) {
+    let track = toTrack(ev)
+    emit music.trackChanged(track)
+    let playback = PlaybackEvent {
+        sourceId: ev.sourceId,
+        sessionId: ev.sessionId,
+        sessionEpoch: ev.sessionEpoch,
+        track: track,
+        state: ev.state,
+        positionMs: ev.positionMs,
+        durationMs: ev.durationMs,
+        rate: 1.0
+    }
+    emit music.playbackChanged(playback)
+    if qualifiesForHistory(ev) {
+        let completed = ev.durationMs > 0 && ev.positionMs * 100 >= ev.durationMs * 80
+        emit music.listenQualified(ListenRecord {
+            sessionId: ev.sessionId,
+            trackId: track.id,
+            title: track.title,
+            artist: track.artist,
+            album: track.album,
+            sourceId: ev.sourceId,
+            listenedMs: ev.positionMs,
+            durationMs: ev.durationMs,
+            completed: completed
+        })
+    }
+}
+
+fn main() {
+    let sessions = windows.observeSessions()
+    let active = windows.activeSession()
+    log("windows_observer:defaultSource=" + activeSource + ",sessions=" + toString(len(sessions)) + ",hasActive=" + toString(isSome(active)))
+    if isSome(active) {
+        let tid = music.computeTrackId("Midnight City", "M83", "Hurry Up, We're Dreaming")
+        log("windows_observer:sampleTrackId=" + tid)
+    }
+}

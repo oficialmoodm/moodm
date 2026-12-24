@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undertone — Motor de IA Musical Open-Source</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080d;
+      --bg-2: #0e1019;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-hover: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #9aa0b4;
+      --accent: #8f9be8;
+      --champagne: #d8c7a1;
+      --green: #7ce8a6;
+      --red: #f08080;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(120, 132, 230, 0.18), transparent 60%),
+        radial-gradient(700px 420px at 90% 10%, rgba(216, 199, 161, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 8, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1200px; margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-badge {
+      font-size: 0.72rem; font-weight: 600; color: var(--champagne);
+      border: 1px solid rgba(216, 199, 161, 0.35); background: rgba(216, 199, 161, 0.08);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .status-pill {
+      display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; }
+    .hero { margin-bottom: 28px; }
+    .eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin: 8px 0; }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--muted); max-width: 680px; font-size: 0.98rem; }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0;
+      background: var(--card); border: 1px solid var(--border); padding: 6px; border-radius: 16px; width: fit-content;
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none; padding: 10px 18px;
+      border-radius: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active { background: #ffffff; color: #07080d; }
+    .tab-btn:hover:not(.active) { color: var(--text); background: var(--card-hover); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(24px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+    }
+    .card h2 { font-size: 1.08rem; font-weight: 600; margin-bottom: 6px; }
+    .card p.desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+      padding: 10px 18px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); transition: 0.2s;
+    }
+    .btn-primary { background: #ffffff; color: #07080d; border-color: #ffffff; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+    .btn-accent { background: rgba(143, 155, 232, 0.16); color: #cfd5ff; border-color: rgba(143, 155, 232, 0.35); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+    @media (max-width: 600px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .metric .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .metric .value { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+
+    .waveform {
+      display: flex; align-items: center; gap: 3px; height: 68px;
+      padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+      margin: 14px 0;
+    }
+    .wave-bar { flex: 1; background: linear-gradient(180deg, var(--accent), rgba(143,155,232,0.35)); border-radius: 4px; min-height: 4px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      background: rgba(143, 155, 232, 0.14); border: 1px solid rgba(143, 155, 232, 0.35); color: #dce1ff;
+    }
+    .chip.champagne { background: rgba(216,199,161,0.14); border-color: rgba(216,199,161,0.35); color: var(--champagne); }
+
+    .inst-row { margin-bottom: 12px; }
+    .inst-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+    .bar-bg { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--champagne)); }
+
+    .timeline-item {
+      display: grid; grid-template-columns: 92px 86px 1fr; gap: 10px; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .time-tag { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+
+    .chat-box {
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      padding: 14px; border-radius: 16px; background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .msg { max-width: 86%; padding: 12px 15px; border-radius: 16px; font-size: 0.9rem; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: #ffffff; color: #07080d; font-weight: 500; }
+    .msg.assistant { align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text); }
+    .input-row { display: flex; gap: 10px; }
+    input[type="text"], select {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text);
+      padding: 11px 14px; border-radius: 12px; font-size: 0.9rem; outline: none;
+    }
+    select option { background: #121420; color: #f5f5f7; }
+    input[type="text"] { flex: 1; }
+    .tuner-note { font-size: 3.4rem; font-weight: 700; letter-spacing: -0.04em; color: var(--champagne); }
+    .feedback-box {
+      margin-top: 16px; padding: 16px; border-radius: 16px;
+      background: rgba(124, 232, 166, 0.08); border: 1px solid rgba(124, 232, 166, 0.28);
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        Undertone <span class="brand-badge">Open-Source Music AI</span>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="healthText">Conectando motor IA...</span>
+        <a href="/docs" target="_blank" style="color:#cfd5ff;text-decoration:none;margin-left:8px;">OpenAPI ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">TECNOLOGÍA QUE TE ENTIENDE</div>
+      <h1>La música no es solo escuchar, es <span>entender</span>.</h1>
+      <p class="subtitle">
+        Prueba en vivo el cerebro de IA 100% código abierto de Undertone: analiza canciones (BPM, tonalidad, acordes,
+        instrumentos y secciones), practica con tu micrófono y conversa con tu Tutor Musical IA open-source.
+      </p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="analyzer">Analizador de Canciones IA</button>
+      <button class="tab-btn" data-tab="practice">Práctica &amp; Afinador</button>
+      <button class="tab-btn" data-tab="tutor">Tutor Musical IA</button>
+      <button class="tab-btn" data-tab="chords">Explorador de Acordes</button>
+    </div>
+
+    <!-- PANEL 1: ANALYZER -->
+    <section id="panel-analyzer" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Análisis completo de canción</h2>
+          <p class="desc">Sube cualquier archivo WAV, MP3, OGG o M4A, o analiza nuestra pista demo (Am7 - Fmaj7 - C - G).</p>
+          <div class="btn-row">
+            <input type="file" id="audioFile" accept="audio/*" style="display:none" />
+            <button class="btn btn-primary" onclick="document.getElementById('audioFile').click()">Subir canción</button>
+            <button class="btn btn-accent" id="btnDemoAnalyze">Analizar canción demo Undertone</button>
+            <audio id="demoPlayer" controls style="height:36px;display:none;"></audio>
+          </div>
+          <p id="analyzeStatus" class="muted" style="margin-top:12px;">Listo para analizar.</p>
+
+          <div class="waveform" id="waveformBox">
+            <span class="muted" style="margin:auto;">Sube o genera un audio para visualizar su onda</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric"><div class="label">Tonalidad</div><div class="value" id="mKey">—</div></div>
+            <div class="metric"><div class="label">BPM</div><div class="value" id="mBpm">—</div></div>
+            <div class="metric"><div class="label">Compás</div><div class="value" id="mMeter">—</div></div>
+            <div class="metric"><div class="label">Duración</div><div class="value" id="mDur">—</div></div>
+          </div>
+
+          <h2 style="margin-top:14px;">Progresión &amp; Acordes detectados</h2>
+          <div class="chips" id="chordChips"><span class="muted">Sin análisis aún</span></div>
+          <p id="summaryBox" class="muted" style="margin-top:14px;"></p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card">
+            <h2>Instrumentos detectados</h2>
+            <p class="desc">Estimación de presencia instrumental en la mezcla.</p>
+            <div id="instrumentsBox"><span class="muted">Ejecuta un análisis para ver los instrumentos.</span></div>
+          </div>
+          <div class="card">
+            <h2>Línea de tiempo por secciones</h2>
+            <p class="desc">Estructura automática (Intro, Verso, Coro) con acordes activos.</p>
+            <div id="timelineBox"><span class="muted">Sin secciones detectadas todavía.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: PRACTICE & TUNER -->
+    <section id="panel-practice" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Práctica interactiva con micrófono</h2>
+          <p class="desc">Elige un acorde objetivo, toca durante 2.5 segundos y la IA evaluará tu precisión y notas faltantes.</p>
+          <div class="btn-row" style="margin-bottom:14px;">
+            <select id="practiceChord">
+              <option value="Am7">Am7 (La menor 7)</option>
+              <option value="Am">Am (La menor)</option>
+              <option value="C">C (Do mayor)</option>
+              <option value="G">G (Sol mayor)</option>
+              <option value="F">F (Fa mayor)</option>
+              <option value="Fmaj7">Fmaj7 (Fa mayor 7)</option>
+              <option value="Dm">Dm (Re menor)</option>
+              <option value="E7">E7 (Mi 7)</option>
+            </select>
+            <select id="practiceInstrument">
+              <option value="guitarra">Guitarra</option>
+              <option value="piano">Piano</option>
+              <option value="ukelele">Ukelele</option>
+            </select>
+            <button class="btn btn-primary" id="btnRecordPractice">🎙️ Grabar 2.5s y evaluar</button>
+          </div>
+          <p id="practiceStatus" class="muted">Presiona grabar y toca el acorde frente a tu micrófono.</p>
+          <div id="practiceResult"></div>
+        </div>
+
+        <div class="card">
+          <h2>Afinador rápido IA</h2>
+          <p class="desc">Graba una sola cuerda o nota (1.5s) para medir frecuencia exacta y desviación en cents.</p>
+          <button class="btn btn-secondary" id="btnTuner">🎯 Escuchar nota (1.5s)</button>
+          <div style="margin-top:20px;text-align:center;">
+            <div class="tuner-note" id="tunerNote">—</div>
+            <div class="muted" id="tunerMeta">Esperando señal...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: AI TUTOR -->
+    <section id="panel-tutor" class="panel">
+      <div class="card">
+        <h2>Tutor Musical IA Open-Source de Undertone</h2>
+        <p class="desc">Pregunta sobre teoría, acordes, ritmo o pide consejos basados en la última canción que analizaste (Ollama / HuggingFace / local).</p>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <select id="tutorInst">
+            <option value="guitarra">Guitarra</option>
+            <option value="piano">Piano</option>
+            <option value="bajo">Bajo</option>
+            <option value="canto">Canto / Voz</option>
+          </select>
+          <select id="tutorLevel">
+            <option value="principiante">Nivel Principiante</option>
+            <option value="intermedio">Nivel Intermedio</option>
+            <option value="avanzado">Nivel Avanzado</option>
+          </select>
+          <button class="btn btn-secondary" onclick="quickAsk('¿Qué notas tiene Am7 y cómo suena?')">¿Qué es Am7?</button>
+          <button class="btn btn-secondary" onclick="quickAsk('Me cuesta cambiar rápido de Am a F, ¿cómo practico?')">Cambios Am → F</button>
+          <button class="btn btn-secondary" onclick="quickAsk('Explícame cómo tocar la última canción que analicé')">Analizar mi última canción</button>
+        </div>
+        <div class="chat-box" id="chatBox">
+          <div class="msg assistant">¡Hola! Soy tu Tutor Musical IA Open-Source de Undertone. Pregúntame sobre cualquier acorde, progresión o ejercicio.</div>
+        </div>
+        <div class="input-row">
+          <input type="text" id="tutorInput" placeholder="Ej. ¿Cómo formo Fmaj7 en guitarra y qué canciones lo usan?" />
+          <button class="btn btn-primary" id="btnSendTutor">Enviar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: CHORD EXPLORER -->
+    <section id="panel-chords" class="panel">
+      <div class="card">
+        <h2>Biblioteca inteligente de acordes</h2>
+        <p class="desc">Consulta notas, fórmula, carácter emocional, inversiones y escúchalo con síntesis Web Audio.</p>
+        <div class="btn-row" style="margin-bottom:16px;">
+          <input type="text" id="chordSearch" value="Am7" style="max-width:180px;" placeholder="Ej. Am7, Cmaj7, G7" />
+          <button class="btn btn-primary" id="btnLoadChord">Explorar acorde</button>
+          <button class="btn btn-accent" id="btnPlayChord">🔊 Escuchar acorde</button>
+        </div>
+        <div id="chordDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lastAnalysis = null;
+    let currentChordNotes = ["A", "C", "E", "G"];
+    const chatHistory = [];
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Health check
+    fetch('/api/v1/health').then(r => r.json()).then(d => {
+      document.getElementById('healthText').textContent = `IA activa · Tutor: ${d.tutor_provider}`;
+    }).catch(() => {
+      document.getElementById('healthText').textContent = 'Sin conexión con API';
+    });
+
+    // Render Song Analysis
+    function renderAnalysis(data) {
+      lastAnalysis = data;
+      document.getElementById('mKey').textContent = data.key_es;
+      document.getElementById('mBpm').textContent = Math.round(data.bpm);
+      document.getElementById('mMeter').textContent = data.time_signature;
+      document.getElementById('mDur').textContent = data.duration_sec.toFixed(1) + 's';
+      document.getElementById('summaryBox').textContent = data.summary_es;
+
+      const wf = document.getElementById('waveformBox');
+      wf.innerHTML = data.waveform_peaks.map(p => `<div class="wave-bar" style="height:${Math.max(8, Math.round(p * 100))}%"></div>`).join('');
+
+      const chips = document.getElementById('chordChips');
+      const seq = data.main_progression.length ? data.main_progression : data.chords_timeline.map(c => c.chord);
+      chips.innerHTML = seq.map((c, i) => `<span class="chip ${i === 0 ? 'champagne' : ''}">${c}</span>`).join('') || '<span class="muted">No detectados</span>';
+
+      const instBox = document.getElementById('instrumentsBox');
+      instBox.innerHTML = data.instruments.map(inst => `
+        <div class="inst-row">
+          <div class="inst-head"><span>${inst.name_es}</span><span>${Math.round(inst.confidence * 100)}%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(inst.confidence * 100)}%"></div></div>
+        </div>
+      `).join('');
+
+      const tlBox = document.getElementById('timelineBox');
+      tlBox.innerHTML = data.sections.map(s => `
+        <div class="timeline-item">
+          <span class="time-tag">${s.start.toFixed(1)}s - ${s.end.toFixed(1)}s</span>
+          <strong>${s.label}</strong>
+          <span class="muted">${s.instruments.join(', ')} · <strong>${s.chords.join(' - ') || '—'}</strong></span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('audioFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('analyzeStatus').textContent = `Analizando "${file.name}" con IA...`;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/v1/analyze', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('analyzeStatus').textContent = 'Error: ' + (data.detail || 'No se pudo analizar');
+        return;
+      }
+      document.getElementById('analyzeStatus').textContent = `Análisis completado (${data.engines_used.join(', ')})`;
+      renderAnalysis(data);
+    });
+
+    document.getElementById('btnDemoAnalyze').addEventListener('click', async () => {
+      document.getElementById('analyzeStatus').textContent = 'Generando y analizando canción demo Undertone...';
+      const player = document.getElementById('demoPlayer');
+      player.src = '/api/v1/demo/sample-audio';
+      player.style.display = 'inline-block';
+      const res = await fetch('/api/v1/analyze/demo', { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('analyzeStatus').textContent = `Demo analizada (${data.engines_used.join(', ')})`;
+      renderAnalysis(data);
+    });
+
+    // Microphone WAV recorder helper
+    async function recordWav(durationMs) {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new AudioContext();
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const chunks = [];
+      proc.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+      src.connect(proc);
+      proc.connect(ctx.destination);
+      await new Promise(r => setTimeout(r, durationMs));
+      proc.disconnect(); src.disconnect();
+      stream.getTracks().forEach(t => t.stop());
+      const sr = ctx.sampleRate;
+      await ctx.close();
+
+      const totalLen = chunks.reduce((a, c) => a + c.length, 0);
+      const merged = new Float32Array(totalLen);
+      let off = 0;
+      for (const c of chunks) { merged.set(c, off); off += c.length; }
+      return encodeWavBlob(merged, sr);
+    }
+
+    function encodeWavBlob(samples, sampleRate) {
+      const buf = new ArrayBuffer(44 + samples.length * 2);
+      const v = new DataView(buf);
+      const wStr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      wStr(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); wStr(8, 'WAVE');
+      wStr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+      v.setUint16(32, 2, true); v.setUint16(34, 16, true); wStr(36, 'data'); v.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        v.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    document.getElementById('btnRecordPractice').addEventListener('click', async () => {
+      const status = document.getElementById('practiceStatus');
+      try {
+        status.textContent = '🎙️ Escuchando tu instrumento (2.5s)... ¡Toca ahora!';
+        const blob = await recordWav(2500);
+        status.textContent = 'Evaluando acorde con IA...';
+        const fd = new FormData();
+        fd.append('file', blob, 'practice.wav');
+        fd.append('target_chord', document.getElementById('practiceChord').value);
+        fd.append('instrument', document.getElementById('practiceInstrument').value);
+        const res = await fetch('/api/v1/practice/evaluate', { method: 'POST', body: fd });
+        const d = await res.json();
+        status.textContent = 'Evaluación lista.';
+        document.getElementById('practiceResult').innerHTML = `
+          <div class="feedback-box">
+            <strong>Objetivo: ${d.target_chord} · Detectado: ${d.detected_chord} · Precisión: ${d.accuracy_pct}%</strong>
+            <p style="margin-top:8px;">${d.coaching_tip}</p>
+            <p class="muted" style="margin-top:6px;">Ritmo/Sustain: ${d.timing_feedback}</p>
+            <p class="muted" style="margin-top:6px;">Siguiente ejercicio: <strong>${d.next_exercise}</strong></p>
+          </div>
+        `;
+      } catch (err) {
+        status.textContent = 'No se pudo acceder al micrófono: ' + err.message;
+      }
+    });
+
+    document.getElementById('btnTuner').addEventListener('click', async () => {
+      document.getElementById('tunerMeta').textContent = '🎙️ Escuchando 1.5s...';
+      try {
+        const blob = await recordWav(1500);
+        const fd = new FormData();
+        fd.append('file', blob, 'tuner.wav');
+        const res = await fetch('/api/v1/detect-pitch', { method: 'POST', body: fd });
+        const d = await res.json();
+        if (!d.note) {
+          document.getElementById('tunerNote').textContent = '—';
+          document.getElementById('tunerMeta').textContent = 'No se detectó una nota clara. Acércate al micrófono.';
+          return;
+        }
+        document.getElementById('tunerNote').textContent = `${d.note} (${d.note_es})`;
+        document.getElementById('tunerMeta').textContent =
+          `${d.frequency_hz} Hz · ${d.cents_off > 0 ? '+' : ''}${d.cents_off} cents · ${d.in_tune ? '✅ Afinado' : 'Ajusta afinación'}`;
+      } catch (err) {
+        document.getElementById('tunerMeta').textContent = 'Error de micrófono: ' + err.message;
+      }
+    });
+
+    // Tutor Chat
+    async function sendTutorMessage(text) {
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `<div class="msg user">${text}</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const res = await fetch('/api/v1/tutor/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          instrument: document.getElementById('tutorInst').value,
+          level: document.getElementById('tutorLevel').value,
+          context: lastAnalysis ? {
+            key_es: lastAnalysis.key_es,
+            bpm: lastAnalysis.bpm,
+            main_progression: lastAnalysis.main_progression,
+          } : null,
+          history: chatHistory.slice(-6),
+        }),
+      });
+      const d = await res.json();
+      chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: d.reply });
+      box.innerHTML += `<div class="msg assistant">${d.reply}\n\n<span class="muted">Motor: ${d.provider}</span></div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function quickAsk(q) { sendTutorMessage(q); }
+    document.getElementById('btnSendTutor').addEventListener('click', () => {
+      const inp = document.getElementById('tutorInput');
+      if (!inp.value.trim()) return;
+      const v = inp.value.trim();
+      inp.value = '';
+      sendTutorMessage(v);
+    });
+    document.getElementById('tutorInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('btnSendTutor').click();
+    });
+
+    // Chord Explorer + Web Audio Synthesizer
+    const NOTE_MIDI = { C: 60, 'C#': 61, D: 62, 'D#': 63, E: 64, F: 65, 'F#': 66, G: 67, 'G#': 68, A: 69, 'A#': 70, B: 71 };
+    async function loadChord(sym) {
+      const res = await fetch('/api/v1/theory/chord/' + encodeURIComponent(sym));
+      const d = await res.json();
+      if (!res.ok) {
+        document.getElementById('chordDetail').innerHTML = `<p class="muted">${d.detail}</p>`;
+        return;
+      }
+      currentChordNotes = d.notes;
+      document.getElementById('chordDetail').innerHTML = `
+        <div class="metrics">
+          <div class="metric"><div class="label">Acorde</div><div class="value">${d.symbol}</div></div>
+          <div class="metric"><div class="label">Tipo</div><div class="value" style="font-size:0.95rem">${d.quality_es}</div></div>
+          <div class="metric"><div class="label">Notas</div><div class="value" style="font-size:0.95rem">${d.notes.join(' - ')}</div></div>
+          <div class="metric"><div class="label">En español</div><div class="value" style="font-size:0.95rem">${d.notes_es.join(' - ')}</div></div>
+        </div>
+        <p style="margin:10px 0;">${d.mood}</p>
+        <p class="muted"><strong>Piano:</strong> ${d.piano_notes.join(', ')} · <strong>Inversiones:</strong> ${d.inversions.map(i => i.join('-')).join(' | ')}</p>
+        <p class="muted" style="margin-top:6px;"><strong>Progresiones recomendadas:</strong> ${d.common_progressions.join(' · ')}</p>
+      `;
+    }
+
+    document.getElementById('btnLoadChord').addEventListener('click', () => loadChord(document.getElementById('chordSearch').value));
+    document.getElementById('btnPlayChord').addEventListener('click', () => {
+      const ctx = new AudioContext();
+      const now = ctx.currentTime;
+      currentChordNotes.forEach((n, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const midi = NOTE_MIDI[n] || 69;
+        osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.04 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + idx * 0.04); osc.stop(now + 1.5);
+      });
+    });
+
+    loadChord('Am7');
+  </script>
+</body>
+</html>

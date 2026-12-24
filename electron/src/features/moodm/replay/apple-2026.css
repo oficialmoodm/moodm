@@ -1,0 +1,19 @@
+/* Replay: estilo Apple Music */
+.am-replay-shell.am-replay-v2 { font-family: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+.am-replay-v2 .mj-stats-banner { position: relative; overflow: hidden; border: 0; border-radius: 22px; padding: 56px 40px; color: #fff;
+  background: linear-gradient(120deg, #fa243c, #b5179e, #5b2be0, #ff6a3d, #fa243c); background-size: 300% 300%; animation: am26-flow 14s ease-in-out infinite; }
+.am-replay-v2 .mj-stats-banner * { color: #fff; }
+.am-replay-v2 .mj-stats-banner .am-pill-btn.is-primary { background: #fff; }
+.am-replay-v2 .mj-stats-banner .am-pill-btn.is-primary, .am-replay-v2 .mj-stats-banner .am-pill-btn.is-primary * { color: #111; }
+.am-replay-v2 .mj-stats-heading { font-size: clamp(44px, 6vw, 84px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.am-replay-v2 .am-section-head h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.am-replay-v2 .am-v2-ring-tile, .am-replay-v2 .am-spotlight-card, .am-replay-v2 .am-insight-card, .am-replay-v2 .am-playlist-card { border: 0; border-radius: 18px; box-shadow: none; }
+.am-replay-v2 .am-spotlight-cover, .am-replay-v2 .am-album-cover { border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.am-replay-v2 .am-spotlight-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.am-replay-v2 .am-rank-row { border-radius: 8px; border-bottom: 1px solid rgba(128,128,128,.2); }
+.am-replay-v2 .am-rank-num { font-size: 20px; font-weight: 700; color: #fa243c; }
+.am-replay-v2 .am-album-card { transition: transform .25s ease; }
+.am-replay-v2 .am-album-card:hover { transform: scale(1.03); }
+.am-replay-v2 .am-month-tab.active { font-weight: 700; }
+@keyframes am26-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .am-replay-v2 .mj-stats-banner { animation: none; } .am-replay-v2 .am-album-card:hover { transform: none; } }

@@ -1,0 +1,12 @@
+{
+    "version":  "15.0.2",
+    "installer":  "Moodm-v15.0.2-Windows.exe",
+    "installer_sha256":  "C2A08D7E7349A415B65DED8D32369D06A07FFE3F2386D80F684073EE2C17CF33",
+    "package_sha256":  "34A3CDC26E0271EF32742D1824B7E2FB305279A51A926B2868E2682226024A72",
+    "package_bytes":  391122604,
+    "parts":  19,
+    "release_date":  "2026-11-16T00:05:49.2088543Z",
+    "release_notes":  "Moodm v15.0.2 incluye el rediseño completo de Pixel Edition a 256 píxeles con tipografía pixel integral en toda la aplicación, mosaico pixel a pixel sobre el fondo ambiental desvanecido original, portadas rasterizadas en Pixel Art HD, controles modernos en cristal y restablecimiento de contraseña mediante código temporal.\n",
+    "signature":  "NotSigned",
+    "note":  "Package and installer hashes recorded."
+}

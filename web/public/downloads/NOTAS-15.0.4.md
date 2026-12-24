@@ -1,0 +1,1 @@
+Moodm v15.0.4 incluye el nuevo diseño Moodm Master Console en Canciones, vista previa sonora al entrar a los álbumes, hidratación completa de pistas y audio en álbumes, integración Liner para importar canciones y álbumes mediante enlace de Spotify, motor de letras sincronizadas v2 con corrección automática de atraso y contador de tiempo de escucha monotónico protegido en 70 h+.

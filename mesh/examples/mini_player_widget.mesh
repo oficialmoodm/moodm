@@ -1,0 +1,56 @@
+// MOODM MESH Reference Example 2: Declarative MiniPlayer Widget
+// Projects a declarative `widget MiniPlayer` (`ui.overlay`), updates its view state
+// on `music.playbackChanged` / `music.controlConfirmed`, and gates Play/Pause via `media.control`.
+
+module moodm.mini_player
+
+use music
+use widgets
+
+capability ui.overlay
+capability media.control
+
+fn togglePlayback() -> Bool {
+    music.togglePlayback()
+}
+
+widget MiniPlayer {
+    size: (320, 120),
+    position: (24, 24),
+    alwaysOnTop: true,
+    state {
+        title: String = "No track",
+        artist: String = "",
+        coverUrl: String = "",
+        source: String = "none",
+        playing: Bool = false
+    }
+    view {
+        cover(source: state.coverUrl, size: 64)
+        text(value: state.title, role: "title")
+        text(value: state.artist, role: "subtitle")
+        button(label: "Play/Pause", onClick: togglePlayback())
+    }
+}
+
+on music.playbackChanged(ev: PlaybackEvent) {
+    state.title = ev.track.title
+    state.artist = ev.track.artist
+    state.source = ev.sourceId
+    state.playing = ev.state == "Playing"
+    widgets.render("MiniPlayer")
+}
+
+on music.controlConfirmed(ev: PlaybackEvent) {
+    state.title = ev.track.title
+    state.artist = ev.track.artist
+    state.source = ev.sourceId
+    state.playing = ev.state == "Playing"
+    widgets.render("MiniPlayer")
+}
+
+fn main() {
+    widgets.setVisible("MiniPlayer", true)
+    widgets.render("MiniPlayer")
+    log("mini_player:ready title=" + state.title + " playing=" + toString(state.playing))
+}

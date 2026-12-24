@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {parseHistory,library} from '../src/history.ts';
+const header='id,titulo,artista,album,aplicacion,inicio,escuchado_ms,valida,excluida\n';
+const csv=header+'1,"Song, one",A,Album,Spotify,2026-09-24T12:00:00Z,30000,true,false\n2,"Song, one",B,Album,Spotify,2026-09-24T13:00:00Z,60000,true,false\n3,Hidden,A,Album,VLC,2026-09-24T14:00:00Z,90000,true,true\n1,"Song, one",A,Album,Spotify,2026-09-24T12:00:00Z,30000,true,false';
+const rows=parseHistory(csv);
+assert.equal(rows.length,3);
+assert.equal(rows[0].id,'3');
+assert.equal(library(rows,'title').length,2);
+assert.equal(library(rows,'title').reduce((sum,r)=>sum+r.ms,0),90000);
+assert.throws(()=>parseHistory(header+'1,"unterminated'));
+assert.throws(()=>parseHistory('unrelated,csv'));
+assert.equal(parseHistory(header+'4,Invalid,A,A,VLC,not-a-date,30000,true,false').length,0);
+console.log('7 verificaciones del historial correctas.');

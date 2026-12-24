@@ -1,0 +1,11 @@
+{
+  "version": "15.5.0",
+  "installer": "Moodm-v15.5.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "EF4FFA6C62F0E35C285A02D64934258560EDC7CD2098283E1F0C8D59B4A5E60B",
+  "package_bytes": 234222992,
+  "parts": 12,
+  "release_date": "2026-12-07T22:22:48.714Z",
+  "release_notes": "Moodm 15.5.0: sistema completo de idiomas en tiempo real con soporte para 8 idiomas (Español, Inglés, Portugués, Italiano, Francés, Alemán, Coreano y Japonés), selector rápido en la barra superior y panel de idiomas en Ajustes → General, con traducciones reactivas instantáneas y saludos/fechas localizadas.",
+  "signature": "d2fe63e37dedaf997b1787c3603b6b57117d1114c1872d45cb068cf13308c3ace3b20c0b2243148c97d646eba6ca0f01fa325eca057935ad902075fe65f7420b"
+}

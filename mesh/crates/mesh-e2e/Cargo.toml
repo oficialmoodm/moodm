@@ -1,0 +1,14 @@
+[package]
+name = "mesh-e2e"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mesh-core = { path = "../mesh-core" }
+mesh-lang = { path = "../mesh-lang" }
+mesh-bytecode = { path = "../mesh-bytecode" }
+mesh-fabric = { path = "../mesh-fabric" }
+mesh-runtime = { path = "../mesh-runtime" }
+mesh-windows = { path = "../mesh-windows" }
+mesh-intelligence = { path = "../mesh-intelligence" }
+mesh-cli = { path = "../mesh-cli" }

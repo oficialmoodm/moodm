@@ -1,0 +1,8 @@
+[package]
+name = "mesh-windows"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mesh-core = { path = "../mesh-core" }
+mesh-fabric = { path = "../mesh-fabric" }

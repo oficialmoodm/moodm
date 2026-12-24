@@ -1,0 +1,8 @@
+allowBuilds:
+  electron-winstaller: true
+minimumReleaseAgeExclude:
+  - '@kawarp/core@1.2.1'
+  - '@kawarp/react@1.2.1'
+overrides:
+  js-yaml: '>=4.3.2'
+  fast-xml-parser: '>=5.12.0'

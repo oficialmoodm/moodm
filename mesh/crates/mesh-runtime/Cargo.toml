@@ -1,0 +1,9 @@
+[package]
+name = "mesh-runtime"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mesh-core = { path = "../mesh-core" }
+mesh-bytecode = { path = "../mesh-bytecode" }
+mesh-fabric = { path = "../mesh-fabric" }

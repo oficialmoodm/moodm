@@ -1,0 +1,11 @@
+{
+  "version": "15.11.0",
+  "installer": "Moodm-v15.11.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "A19999A342DB2818775577C6BA57C8D7BA44BAB7BCA21ED4BE4317EBDF0C536D",
+  "package_bytes": 234243757,
+  "parts": 12,
+  "release_date": "2026-12-16T18:55:44.249Z",
+  "release_notes": "Moodm 15.11.0: letras sin recuadro oscuro flotando limpias sobre el fondo vivo, y rediseño visual a pantalla completa del Video Replay estilo Moodm × Hydra sobre negro obsidiana con cintas luminosas dot-matrix reactivas, navegación con rueda del ratón y control MÚSICA minimalista.",
+  "signature": "e89e85488340852cbd6daf39c8f299bcbcfb7d5d73edf29dd9c1c8882fca89d957a0aab1a8c18bb7730fe4763a52e188cf08692ed6c74cdeed27ca09579cde02"
+}

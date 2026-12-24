@@ -1,0 +1,11 @@
+{
+  "version": "15.13.2",
+  "installer": "Moodm-v15.13.2-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "DC4ECFAF7F5E68416E2BF859D9A8807800FFDA2B524B41312580598872135FA4",
+  "package_bytes": 234245630,
+  "parts": 12,
+  "release_date": "2026-12-17T16:27:04.415Z",
+  "release_notes": "Moodm 15.13.2: restaurado el barrido suave en blanco palabra por palabra (eliminando la condición de carrera de WAAPI ::after), manteniendo scroll GPU translate3d, filas memoizadas y el reloj PLL unificado.",
+  "signature": "bc183065f121ee66ad2412356ee106aa7fc6252c5408b5a5b04f6fb439c20a8a864edfb13c2112e5b76d7a020f576cd76214e627066e6b46955ecd8964b34505"
+}

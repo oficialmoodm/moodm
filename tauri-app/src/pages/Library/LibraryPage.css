@@ -1,0 +1,234 @@
+.screen-library {
+  padding: 24px 32px 40px 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 120ms ease;
+}
+
+.library-top-header {
+  display: flex;
+  align-items: center;
+}
+
+.library-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* TOOLBAR */
+.library-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.library-tab-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-1);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.lib-tab-pill {
+  padding: 5px 14px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lib-tab-pill:hover {
+  color: var(--text);
+}
+
+.lib-tab-pill.active {
+  background: var(--surface-3);
+  color: #ffffff;
+}
+
+.library-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  min-width: 220px;
+}
+
+.search-icon {
+  color: var(--text-muted);
+}
+
+.search-input-field {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 12.5px;
+  outline: none;
+  width: 100%;
+}
+
+.search-input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.add-library-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.add-library-btn:hover {
+  background: var(--surface-2);
+  color: #ffffff;
+}
+
+/* TABLE */
+.library-table-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.lib-header-row {
+  display: grid;
+  grid-template-columns: 32px 2fr 1.5fr 1.5fr 70px 100px 32px;
+  align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.lib-body-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-body-row {
+  display: grid;
+  grid-template-columns: 32px 2fr 1.5fr 1.5fr 70px 100px 32px;
+  align-items: center;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  transition: background-color var(--transition-fast);
+}
+
+.lib-body-row:last-child {
+  border-bottom: none;
+}
+
+.lib-body-row:hover {
+  background-color: var(--surface-2);
+}
+
+/* COLUMNS */
+.col-idx {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lib-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.lib-track-text {
+  font-weight: 550;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-artist {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-album {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-duration {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.col-plays {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.col-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lib-row-action {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.lib-row-action:hover {
+  color: var(--text);
+}

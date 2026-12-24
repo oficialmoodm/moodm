@@ -1,0 +1,11 @@
+{
+  "version": "15.9.0",
+  "installer": "Moodm-v15.9.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "435E99B939A14751A98C8E30188A03053DB6EE5871777D36E40D98A0C2CA4C2B",
+  "package_bytes": 234240295,
+  "parts": 12,
+  "release_date": "2026-12-16T18:22:55.986Z",
+  "release_notes": "Moodm 15.9.0: reconstrucción total de Replay desde cero — entras directo al Video Replay interactivo de 10 escenas con música multi-stem adaptativa (84 BPM) + previews reales, Día Uno, Top 5, compuerta interactiva de horas, ritmo de 24 horas, carta 3D de arquetipo y exportación PNG en 3 formatos (9:16, 1:1, 16:9), seguido de tus estadísticas completas.",
+  "signature": "16bc4ee1a59d654429179249d2873c7e0dc845d76e6e160a2cc3a83ee5424f857458c16878ba7423ca401670ea4f7784b00eeca48b30c10932d83d7038e68605"
+}

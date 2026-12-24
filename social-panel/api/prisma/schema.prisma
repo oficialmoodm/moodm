@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  AWAITING_PAYMENT
+  PAID
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum FulfillmentJobStatus {
+  QUEUED
+  PROCESSING
+  PAUSED
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  name         String?
+  passwordHash String     @map("password_hash")
+  role         UserRole   @default(CUSTOMER)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  orders       Order[]
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model Service {
+  id           String   @id @default(uuid()) @db.Uuid
+  code         String   @unique
+  name         String
+  description  String   @default("")
+  category     String   @default("promotion-sim")
+  // Precio en centavos por cada `unitQuantity` unidades solicitadas (ej. por cada 1,000)
+  priceCents   BigInt   @map("price_cents")
+  unitQuantity Int      @default(1000) @map("unit_quantity")
+  minQuantity  Int      @default(100) @map("min_quantity")
+  maxQuantity  Int      @default(10000) @map("max_quantity")
+  currency     String   @default("MXN") @db.Char(3)
+  providerKey  String   @default("mock-fulfillment") @map("provider_key")
+  enabled      Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  orders       Order[]
+
+  @@index([enabled, category])
+  @@map("services")
+}
+
+model Order {
+  id                 String      @id @default(uuid()) @db.Uuid
+  userId             String      @map("user_id") @db.Uuid
+  serviceId          String      @map("service_id") @db.Uuid
+  targetUsername     String      @map("target_username")
+  requestedQuantity  Int         @map("requested_quantity")
+  // Solo representa unidades procesadas dentro del simulador local (no conecta a Instagram).
+  simulatedDelivered Int         @default(0) @map("simulated_delivered")
+  amountCents        BigInt      @map("amount_cents")
+  currency           String      @default("MXN") @db.Char(3)
+  status             OrderStatus @default(AWAITING_PAYMENT)
+  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user               User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  service            Service         @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  paymentEvents      PaymentEvent[]
+  fulfillmentJob     FulfillmentJob?
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@map("orders")
+}
+
+model PaymentEvent {
+  id              String   @id @default(uuid()) @db.Uuid
+  providerEventId String   @unique @map("provider_event_id")
+  orderId         String   @map("order_id") @db.Uuid
+  eventType       String   @map("event_type")
+  payload         Json?
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt(sort: Desc)])
+  @@map("payment_events")
+}
+
+model FulfillmentJob {
+  id          String               @id @default(uuid()) @db.Uuid
+  orderId     String               @unique @map("order_id") @db.Uuid
+  providerKey String               @default("mock-fulfillment") @map("provider_key")
+  status      FulfillmentJobStatus @default(QUEUED)
+  attempts    Int                  @default(0)
+  lastError   String?              @map("last_error")
+  startedAt   DateTime?            @map("started_at") @db.Timestamptz(6)
+  completedAt DateTime?            @map("completed_at") @db.Timestamptz(6)
+  createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  order       Order                @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, updatedAt(sort: Desc)])
+  @@map("fulfillment_jobs")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  action      String
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}

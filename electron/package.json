@@ -1,0 +1,207 @@
+{
+  "name": "@moodm/desktop",
+  "version": "15.13.9",
+  "type": "module",
+  "private": true,
+  "description": "Moodm — tu música, con contexto",
+  "author": {
+    "name": "Moodm",
+    "email": "soporte@moodm.app"
+  },
+  "license": "MIT",
+  "desktopName": "moodm",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "bundle:publish": "pnpm --dir ../updater bundle:publish",
+    "signer:build": "node scripts/build-wasm.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "electron:build": "tsc -b && vite build && electron-builder",
+    "electron:build:linux": "tsc -b && vite build && electron-builder --linux",
+    "electron:build:win": "tsc -b && vite build && electron-builder --win",
+    "electron:build:mac": "tsc -b && vite build && electron-builder --mac"
+  },
+  "build": {
+    "appId": "app.moodm.desktop",
+    "productName": "Moodm",
+    "executableName": "Moodm",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "protocols": [
+      {
+        "name": "Moodm",
+        "schemes": [
+          "moodm"
+        ]
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "linux": {
+      "executableName": "moodm",
+      "maintainer": "Moodm <soporte@moodm.app>",
+      "vendor": "Moodm",
+      "synopsis": "Moodm — tu música, con contexto",
+      "icon": "build/icons",
+      "desktop": {
+        "entry": {
+          "Name": "Moodm",
+          "Comment": "Tu música, con contexto",
+          "Categories": "AudioVideo;Audio;Music;Player;",
+          "StartupWMClass": "Moodm",
+          "MimeType": "x-scheme-handler/moodm;"
+        }
+      },
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "AudioVideo"
+    },
+    "deb": {
+      "packageName": "moodm",
+      "artifactName": "moodm_${version}_${arch}.${ext}",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "recommends": [
+        "playerctl"
+      ]
+    },
+    "appImage": {
+      "artifactName": "Moodm-${version}-${arch}.${ext}"
+    },
+    "win": {
+      "executableName": "Moodm",
+      "icon": "build/icon.ico",
+      "extraResources": [
+        {
+          "from": "../mesh/target/release/mesh.exe",
+          "to": "mesh/mesh.exe"
+        },
+        {
+          "from": "../windows/release/agent",
+          "to": "moodm-agent",
+          "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "build/icon.ico",
+          "to": "moodm.ico"
+        }
+      ],
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "artifactName": "Moodm-v${version}-Windows.${ext}",
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false,
+      "include": "build/installer.nsh"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "extraResources": [
+      {
+        "from": "THIRD-PARTY-MOODM-LICENSE.txt",
+        "to": "THIRD-PARTY-MOODM-LICENSE.txt"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ]
+  },
+  "dependencies": {
+    "@braccato/core": "^1.4.0",
+    "@braccato/parsers": "^0.2.1",
+    "@coderline/alphatab": "1.9.0",
+    "@mingcute/react": "^1.4.1",
+    "@solar-icons/react": "^1.1.1",
+    "@tanstack/react-virtual": "^3.13.23",
+    "electron-updater": "^6.8.9",
+    "framer-motion": "^12.38.0",
+    "gsap": "^3.15.0",
+    "lottie-web": "^5.13.0",
+    "next-themes": "^0.4.6",
+    "react": "19.2.4",
+    "react-apple-emojis": "^3.0.0",
+    "react-dom": "19.2.4",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^7.18.2",
+    "solar-icons": "^0.0.15",
+    "soundtouchjs": "^0.3.0",
+    "tar": "^7.5.22",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/tar": "^7.0.87",
+    "@vitejs/plugin-react": "^6.0.5",
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9",
+    "jsdom": "^30.0.1",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5",
+    "vite": "^8.2.1",
+    "vite-plugin-electron": "^1.1.1",
+    "vite-plugin-electron-renderer": "^1.0.0",
+    "vitest": "^4.1.9"
+  }
+}

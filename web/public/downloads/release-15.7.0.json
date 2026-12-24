@@ -1,0 +1,11 @@
+{
+  "version": "15.7.0",
+  "installer": "Moodm-v15.7.0-Windows.exe",
+  "installer_sha256": "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+  "package_sha256": "E149ECE739EE97077F2684A903D1E57CD6F1505C48DAE25AAB5B6F6FF7B08DAA",
+  "package_bytes": 234238771,
+  "parts": 12,
+  "release_date": "2026-12-13T21:22:37.425Z",
+  "release_notes": "Moodm 15.7.0: traducción integral de toda la app en 8 idiomas (con frases compuestas y dinámicas), letras mucho más grandes y fluidas a 60 FPS sin tirones GPU, HUD ampliado (PlayerDock + barra lateral) y nuevo diseño editorial con vinilo animado y transiciones spring en Perfil de Artistas.",
+  "signature": "d45322f03645065e2aa6affad69d655b927ba5538da44675e30c7fc7eb4db53bb4452d91e4c9093d23d234c9a6310ea92b51f2a2fb58ab26caf1ff77bf6dc20a"
+}

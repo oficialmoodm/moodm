@@ -1,0 +1,11 @@
+{
+  "version": "15.2.8",
+  "installer": "Moodm-v15.2.8-Windows.exe",
+  "installer_sha256": "98CED73354108E3E40269D4165DA0EFE6DC034718F8DD3E2A3246D25506B059E",
+  "package_sha256": "B35A8EC806CE6D42EE0763A069584F85994BBAE5DB93718FAFAFE9A96E964547",
+  "package_bytes": 495194582,
+  "parts": 24,
+  "release_date": "2026-12-05T18:41:52.000Z",
+  "release_notes": "Moodm 15.2.8 · Crhistmas: copos de nieve animados y detalles festivos en el logotipo y las barras de estadísticas. Quienes usen 15.2.7 deben instalar esta versión manualmente una vez por la rotación de la clave; después, las actualizaciones automáticas quedan activas con la nueva clave.",
+  "signature": "f5f5dacf1759aa021b193193c740ae268180bc5d299542d3bf3a605293023c8b72eeb98992a9001ce52984c97b6901c470a8b701ad570283dfa5c344d84c9c0d"
+}

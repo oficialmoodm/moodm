@@ -1,0 +1,46 @@
+// MOODM MESH Reference Example 3: Pulse, History & Intelligence Core
+// Records deduplicated qualified listens (`history.write`), queries verified Pulse, Memory,
+// UNDERTONE (`analysis.read`), and Lyrics (`lyrics.read`), respecting cold-start anti-fabrication.
+
+module moodm.pulse_history
+
+use music
+use intelligence
+
+capability history.write
+capability analysis.read
+capability lyrics.read
+
+record InsightSnapshot {
+    mood: String,
+    bpm: Float,
+    lyricCount: Int
+}
+
+fn inspectTrack(trackId: String) -> InsightSnapshot {
+    let pulse = intelligence.queryPulse(30)
+    let ut = intelligence.queryUndertone(trackId)
+    let lyrics = intelligence.queryLyrics(trackId)
+    let bpmVal = if isSome(ut) { 120.0 } else { 0.0 }
+    InsightSnapshot {
+        mood: pulse.dominantMood,
+        bpm: bpmVal,
+        lyricCount: len(lyrics)
+    }
+}
+
+on music.listenQualified(rec: ListenRecord) {
+    let saved = intelligence.recordListen(rec)
+    if saved {
+        let pulse = intelligence.queryPulse(7)
+        emit intelligence.pulseUpdated(pulse)
+    }
+}
+
+fn main() {
+    let tid = music.computeTrackId("Midnight City", "M83", "Hurry Up, We're Dreaming")
+    let pulse = intelligence.queryPulse(30)
+    let mem = intelligence.queryMemory("Midnight City")
+    let snap = inspectTrack(tid)
+    log("pulse_history:mood=" + snap.mood + ",hours=" + toString(pulse.totalHours) + ",mem=" + toString(len(mem)) + ",lyrics=" + toString(snap.lyricCount) + ",disclaimer=" + pulse.disclaimer)
+}

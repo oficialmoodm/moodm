@@ -1,0 +1,47 @@
+// MOODM MESH Standard Library: `windows`
+// Windows GSMTC / Moodm.Agent media session observation and transport control contracts.
+//
+// Host intrinsics registered in `mesh-lang::StdlibRegistry` & `mesh-runtime`:
+//   - `windows.observeSessions() -> List<SessionEvent>`               [requires `media.observe`]
+//   - `windows.activeSession() -> Option<SessionEvent>`               [requires `media.observe`]
+//   - `windows.sendMediaCommand(action: String) -> WindowControlResult` [requires `media.control`]
+//
+// Event topics:
+//   - `windows.sessionChanged(SessionEvent)`
+//   - `windows.sourceSelected(SessionEvent)`
+
+module windows
+
+capability media.observe
+capability media.control
+
+record SessionEvent {
+    sourceId: String,
+    sessionId: String,
+    sessionEpoch: Int,
+    title: String,
+    artist: String,
+    album: String,
+    state: String,
+    positionMs: Int,
+    durationMs: Int,
+    artworkPath: String
+}
+
+record WindowControlResult {
+    ok: Bool,
+    sourceId: String,
+    detail: String
+}
+
+fn isSessionPlaying(ev: SessionEvent) -> Bool {
+    ev.state == "Playing"
+}
+
+fn hasSessionTrack(ev: SessionEvent) -> Bool {
+    len(ev.title) > 0
+}
+
+fn isControlSuccess(res: WindowControlResult) -> Bool {
+    res.ok
+}

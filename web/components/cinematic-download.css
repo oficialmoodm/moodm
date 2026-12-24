@@ -1,0 +1,148 @@
+.cinematic-download {
+  padding: 12px 0 70px;
+  color: #f2eee7;
+}
+
+.cinematic-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.cinematic-heading h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  margin-top: 14px;
+  color: #ffffff;
+}
+
+.cinematic-version {
+  font-size: 11px;
+  color: #888d92;
+  letter-spacing: 0.08em;
+}
+
+.cinematic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.cinematic-copy .eyebrow {
+  font-size: 10px;
+  color: #888d92;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cinematic-copy h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+  color: #ffffff;
+}
+
+.cinematic-copy > p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #9ba1a6;
+}
+
+.cinematic-copy ul {
+  list-style: none;
+  margin: 28px 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  font-size: 12.5px;
+}
+
+.cinematic-copy li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #d0d4d8;
+}
+
+.cinematic-copy li svg {
+  color: #ffffff;
+}
+
+.installer-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 28px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #0a0b0d;
+  font-weight: 700;
+  box-shadow: 0 14px 40px rgba(255, 255, 255, 0.12);
+  transition: transform 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.installer-primary:hover {
+  background: #f0f2f5;
+  transform: translateY(-2px);
+}
+
+.installer-primary:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.download-availability {
+  display: flex;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 32px;
+}
+
+.download-availability svg {
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.download-availability strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  display: block;
+}
+
+.download-availability p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #888d92;
+  margin-top: 8px;
+}
+
+@media (max-width: 850px) {
+  .cinematic-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .cinematic-heading {
+    align-items: flex-start;
+  }
+  .cinematic-copy {
+    max-width: 620px;
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .installer-primary {
+    transition: none;
+  }
+}

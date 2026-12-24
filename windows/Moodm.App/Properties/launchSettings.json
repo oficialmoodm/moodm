@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Moodm.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Moodm.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

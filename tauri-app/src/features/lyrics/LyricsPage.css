@@ -1,0 +1,57 @@
+.lyrics-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lyrics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 24px 24px 12px;
+}
+
+.lyrics-header h1 {
+  font-family: var(--font-editorial);
+  font-size: 28px;
+}
+
+.lyrics-header p {
+  color: var(--text-secondary);
+}
+
+.lyrics-offset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.lyrics-offset button {
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lyrics-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.lyrics-plain,
+.lyrics-message {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+  white-space: pre-wrap;
+  font: 500 18px/1.8 var(--font-ui);
+  color: var(--text-secondary);
+}

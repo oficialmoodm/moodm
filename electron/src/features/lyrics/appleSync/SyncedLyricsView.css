@@ -1,0 +1,277 @@
+/* ============================================================================
+   Apple Music Full-Screen 60 FPS Synced Lyrics View
+   - Tipografía bold sans-serif limpia, alineada a la izquierda
+   - Línea activa en blanco puro luminoso (#ffffff) centrada verticalmente
+   - Líneas inactivas con desenfoque óptico gaussiano progresivo (--blur) y baja opacidad
+   - Fundido vertical suave superior e inferior sobre el fondo adaptativo de la portada
+   ============================================================================ */
+
+.immersive-lyrics-scroll-panel.is-apple-sync {
+  padding: 0 !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+  max-height: 100% !important;
+  height: 100% !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.am-lyrics-container {
+  --rate: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 clamp(12px, 2.4vw, 36px) 0 clamp(4px, 1vw, 18px);
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 6%,
+    #000000 15%,
+    #000000 84%,
+    rgba(0, 0, 0, 0.35) 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 6%,
+    #000000 15%,
+    #000000 84%,
+    rgba(0, 0, 0, 0.35) 94%,
+    transparent 100%
+  );
+}
+
+.am-lyrics-container::-webkit-scrollbar {
+  display: none;
+}
+
+.am-lyrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.7vh, 32px);
+  max-width: 780px;
+  margin: 0;
+  will-change: transform;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.am-lyrics-container.is-user-browsing .am-lyrics-list,
+.am-lyrics-list.is-reduced-motion {
+  transition: none;
+  will-change: auto;
+}
+
+.am-lyrics-list.is-three-lines {
+  min-height: 100%;
+  justify-content: center;
+  padding: 16vh 0;
+}
+
+.am-lyrics-spacer {
+  height: 44vh;
+  flex-shrink: 0;
+}
+
+.am-lyric-line {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: 6px 12px;
+  margin: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0) scale(0.975);
+  opacity: var(--line-opacity, 0.24);
+  filter: blur(var(--blur, 0px));
+  contain: layout style;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease,
+    filter 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.am-lyric-line.is-near {
+  will-change: transform, opacity, filter;
+}
+
+.am-lyric-line:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  filter: blur(0px) !important;
+  opacity: 0.88 !important;
+}
+
+.am-lyrics-container.is-user-browsing .am-lyric-line {
+  filter: blur(0px);
+  opacity: 0.72;
+}
+
+.am-lyric-line.is-active {
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px) !important;
+  opacity: 1 !important;
+}
+
+.am-lyric-line.is-past {
+  opacity: var(--line-opacity, 0.22);
+}
+
+.am-lyric-line.is-upcoming {
+  opacity: var(--line-opacity, 0.28);
+}
+
+.am-lyric-text {
+  display: inline-block;
+  font-family: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(27px, 2.6vw, 39px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 0.28s ease;
+}
+
+.am-lyrics-list.is-three-lines .am-lyric-text {
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.2;
+}
+
+.am-lyric-line.is-past .am-lyric-text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.am-lyric-line.is-active .am-lyric-text:not(.has-words) {
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff var(--progress, 0%),
+    rgba(255, 255, 255, 0.42) calc(var(--progress, 0%) + clamp(0%, var(--progress, 0%) * 6, 8%)),
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cada palabra tiene su barrido limpio a blanco puro (#FFFFFF) */
+.am-lyric-text.has-words {
+  display: inline;
+}
+
+.am-word {
+  display: inline-block;
+  white-space: pre-wrap;
+  color: rgba(255, 255, 255, 0.92);
+  transition: transform calc(0.24s / var(--rate)) ease-out;
+}
+
+.am-lyric-line.is-past .am-word {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.am-lyric-line.is-active .am-word {
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff var(--w-prog, 0%),
+    rgba(255, 255, 255, 0.44) calc(var(--w-prog, 0%) + clamp(0%, var(--w-prog, 0%) * 6, 14%)),
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Micro-elevación sutil en la palabra activa */
+.am-lyric-line.is-active .am-word[data-active='true'] {
+  transform: translateY(-1px);
+}
+
+/* Extras: Traducción y Pronunciación bien legibles */
+.am-lyric-extras {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.am-lyric-extras .immersive-lyric-translation {
+  display: block !important;
+  margin-top: 2px !important;
+  font-size: clamp(15px, 1.45vw, 20px) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.005em !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+
+.am-lyric-line.is-active .am-lyric-extras .immersive-lyric-translation {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Pausa instrumental: 3 puntos orgánicos escalados por --rate */
+.am-instrumental-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 4px 2px;
+}
+
+.am-instrumental-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  opacity: 0.34;
+  transform: scale(0.84);
+  animation: amDotPulse calc(1.4s / var(--rate)) ease-in-out infinite;
+}
+
+.am-instrumental-dots span:nth-child(2) {
+  animation-delay: calc(0.22s / var(--rate));
+}
+
+.am-instrumental-dots span:nth-child(3) {
+  animation-delay: calc(0.44s / var(--rate));
+}
+
+.am-lyric-line:not(.is-active) .am-instrumental-dots span {
+  animation: none;
+  opacity: 0.22;
+}
+
+@keyframes amDotPulse {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.84);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.am-lyrics-section-tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  margin-bottom: 6px;
+}

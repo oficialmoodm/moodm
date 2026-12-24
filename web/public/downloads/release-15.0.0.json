@@ -1,0 +1,12 @@
+{
+  "version": "15.0.0",
+  "installer": "Moodm-v15.0.0-Windows.exe",
+  "installer_sha256": "2C041EF576502FC74805AE28B695E0B68952A2A4BCDC77A5C6D9C946F403207E",
+  "package_sha256": "403B67A92D1A5E52A73336DE8CB99B277EF9200B0932CBE64BEB6D20972E27E3",
+  "package_bytes": 307405738,
+  "parts": 15,
+  "release_date": "2026-11-14T22:00:50.9617045Z",
+  "release_notes": "Moodm v15.0.0 PULSE incluye rediseño de Música con Álbumes, métrica animada 1–10 por canción y mejoras de seguridad.",
+  "signature": "NotSigned",
+  "note": "SHA-256 verified release manifest built for Moodm web installer distribution."
+}

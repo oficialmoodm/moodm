@@ -1,0 +1,6 @@
+Coloca aquí los drivers extraídos (.inf, .sys, .cat) de tu hardware físico destino
+(por ejemplo: Wi-Fi, Ethernet, Intel VMD/NVMe o chipset).
+
+El script scripts/build-iso.ps1 los detectará e inyectará automáticamente con DISM.
+Puedes exportar los drivers de un Windows ya instalado en ese hardware con:
+    dism /online /export-driver /destination:C:\ruta\a\win-lab-os\drivers

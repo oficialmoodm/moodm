@@ -1,0 +1,14 @@
+{
+    "version":  "15.0.4",
+    "installer":  "Moodm-v15.0.4-Windows.exe",
+    "installer_sha256":  "50C3CFC309FAA6E5459844D6F3D758594F75F78360FBE7F34352FF67727BA644",
+    "package_sha256":  "3DD99C3C4A60A3FD7EA1F9A0A8ED767B82C462A577F1E5AC1E835C9A77085104",
+    "package_bytes":  323179080,
+    "parts":  16,
+    "release_date":  "2026-11-18T00:11:30.9579920Z",
+    "release_notes":  "Moodm v15.0.4 incluye el nuevo diseño Moodm Master Console en Canciones, vista previa sonora al entrar a los álbumes, hidratación completa de pistas y audio en álbumes, integración Liner para importar canciones y álbumes mediante enlace de Spotify, motor de letras sincronizadas v2 con corrección automática de atraso y contador de tiempo de escucha monotónico protegido en 70 h+.",
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-11-18T00:11:22.3775474Z",
+    "defender_signature_version":  "1.463.344.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

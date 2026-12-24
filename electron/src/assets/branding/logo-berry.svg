@@ -1,0 +1,9 @@
+<svg width="67" height="78" viewBox="0 0 67 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="berry-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 56V35A13.25 13.25 0 0 1 25.25 25.28A13.25 13.25 0 0 1 47.5 35V56H39V35A4.75 4.75 0 0 0 29.5 35V56H21V35A4.75 4.75 0 0 0 11.5 35V56H3ZM63.7 50.8A5.2 5.2 0 1 1 53.3 50.8A5.2 5.2 0 1 1 63.7 50.8Z" fill="url(#berry-gradient)"/>
+</svg>

@@ -1,0 +1,259 @@
+.subpage-container {
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+.subpage-header {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subpage-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.subpage-title {
+  font-size: 48px;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.subpage-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.feature-block {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 40px 0;
+  border-top: 1px solid var(--surface-border);
+}
+
+.feature-block.reverse {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.feature-block.reverse .feature-block-text {
+  order: 2;
+}
+
+.feature-block.reverse .feature-block-visual {
+  order: 1;
+}
+
+.feature-block-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feature-block-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.feature-block-title {
+  font-size: 32px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.feature-block-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.feature-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #d1d5db;
+}
+
+.check-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.feature-cta-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: gap 0.15s ease;
+}
+
+.feature-cta-link:hover {
+  gap: 12px;
+  color: var(--accent);
+}
+
+.visual-card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.visual-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.vis-icon {
+  color: var(--accent);
+}
+
+.vis-track-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vis-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.vis-title {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.vis-artist {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.vis-tag {
+  font-size: 10px;
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.vis-bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.vis-progress-track {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.vis-progress-fill {
+  height: 100%;
+  background-color: var(--accent);
+}
+
+.vis-geo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.geo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #d1d5db;
+}
+
+.geo-row span:first-child {
+  width: 90px;
+}
+
+.geo-bar {
+  height: 6px;
+  background-color: var(--accent);
+  border-radius: 3px;
+  display: block;
+}
+
+.timeline-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tl-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tl-hr {
+  font-size: 11px;
+  color: var(--text-muted);
+  width: 38px;
+}
+
+.tl-loc {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .feature-block, .feature-block.reverse {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .feature-block.reverse .feature-block-text {
+    order: 1;
+  }
+  .feature-block.reverse .feature-block-visual {
+    order: 2;
+  }
+  .subpage-title {
+    font-size: 36px;
+  }
+}

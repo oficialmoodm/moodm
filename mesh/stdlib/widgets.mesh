@@ -1,0 +1,33 @@
+// MOODM MESH Standard Library: `widgets`
+// Declarative overlay widget projection and visibility contracts.
+//
+// Host intrinsics registered in `mesh-lang::StdlibRegistry` & `mesh-runtime`:
+//   - `widgets.render(name: String) -> Unit`                    [requires `ui.overlay`]
+//   - `widgets.setVisible(name: String, visible: Bool) -> Unit` [requires `ui.overlay`]
+//
+// Event topics:
+//   - `ui.widgetSnapshot(WidgetSnapshot)`
+
+module widgets
+
+capability ui.overlay
+
+record WidgetSnapshot {
+    name: String,
+    title: String,
+    artist: String,
+    playing: Bool
+}
+
+fn emptySnapshot(name: String) -> WidgetSnapshot {
+    WidgetSnapshot {
+        name: name,
+        title: "No track",
+        artist: "",
+        playing: false
+    }
+}
+
+fn isPlayingSnapshot(snap: WidgetSnapshot) -> Bool {
+    snap.playing
+}

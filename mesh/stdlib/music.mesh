@@ -1,0 +1,87 @@
+// MOODM MESH Standard Library: `music`
+// Canonical playback, track identity, qualified-listen, and control contracts.
+//
+// Host intrinsics registered in `mesh-lang::StdlibRegistry` & `mesh-runtime`:
+//   - `music.computeTrackId(title: String, artist: String, album: String) -> String`
+//   - `music.currentSnapshot() -> Option<PlaybackEvent>`      [requires `media.observe`]
+//   - `music.togglePlayback() -> Bool`                        [requires `media.control`]
+//   - `music.nextTrack() -> Bool`                             [requires `media.control`]
+//   - `music.previousTrack() -> Bool`                         [requires `media.control`]
+//
+// Event topics:
+//   - `music.trackChanged(Track)`
+//   - `music.playbackChanged(PlaybackEvent)`
+//   - `music.positionTick(PositionTick)`
+//   - `music.listenQualified(ListenRecord)`
+//   - `music.controlRequested(ControlCommand)`
+//   - `music.controlConfirmed(PlaybackEvent)`
+
+module music
+
+capability media.observe
+capability media.control
+
+record Track {
+    id: String,
+    title: String,
+    artist: String,
+    album: String,
+    durationMs: Int
+}
+
+record PlaybackEvent {
+    sourceId: String,
+    sessionId: String,
+    sessionEpoch: Int,
+    track: Track,
+    state: String,
+    positionMs: Int,
+    durationMs: Int,
+    rate: Float
+}
+
+record ControlCommand {
+    action: String,
+    sourceId: String
+}
+
+record ListenRecord {
+    sessionId: String,
+    trackId: String,
+    title: String,
+    artist: String,
+    album: String,
+    sourceId: String,
+    listenedMs: Int,
+    durationMs: Int,
+    completed: Bool
+}
+
+record PositionTick {
+    sessionId: String,
+    positionMs: Int,
+    durationMs: Int
+}
+
+fn isPlaying(ev: PlaybackEvent) -> Bool {
+    ev.state == "Playing"
+}
+
+fn isQualifiedListen(listenedMs: Int, durationMs: Int) -> Bool {
+    if listenedMs >= 30000 {
+        true
+    } else {
+        durationMs > 0 && listenedMs * 100 >= durationMs * 80
+    }
+}
+
+fn isCompletedListen(listenedMs: Int, durationMs: Int) -> Bool {
+    durationMs > 0 && listenedMs * 100 >= durationMs * 80
+}
+
+fn makeControlCommand(action: String, sourceId: String) -> ControlCommand {
+    ControlCommand {
+        action: action,
+        sourceId: sourceId
+    }
+}

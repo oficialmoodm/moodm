@@ -1,0 +1,7 @@
+// @vitest-environment node
+import {expect,it} from 'vitest';import {pronunciation,arpabetToIpa,arpabetToReadable} from './pronunciation';
+it('provides IPA and a separately labelled readable approximation',async()=>{const result=await pronunciation('Hello hello inventedwordxyz');expect(result[0]).toMatchObject({word:'Hello',ipa:'/həˈloʊ/',readable:'helóu'});expect(result[1].ipa).toBe(result[0].ipa);expect(result[2]).toEqual({word:'inventedwordxyz',ipa:null,readable:null,alternatives:[]});});
+it('preserves stressed and unstressed vowel differences',()=>{expect(arpabetToIpa('W ER1 L D')).toBe('/ˈwɝld/');expect(arpabetToIpa('AH0')).toBe('/ə/');expect(arpabetToReadable('AH0')).toBe('e');});
+it('keeps both dictionary pronunciations of heteronyms',async()=>{const [read,live]=await pronunciation('read live');expect([read.ipa,...read.alternatives.map(x=>x.ipa)]).toEqual(['/ˈɹɛd/','/ˈɹid/']);expect([live.ipa,...live.alternatives.map(x=>x.ipa)]).toEqual(['/ˈlaɪv/','/ˈlɪv/']);});
+it('preserves contractions, numbers and accented names without inventing entries',async()=>{const parts=await pronunciation("'cause I’m 24 Beyoncé");expect(parts.map(p=>p.word)).toEqual(["'cause",'I’m','24','Beyoncé']);expect(parts[0].ipa).not.toBeNull();expect(parts[1].ipa).not.toBeNull();expect(parts[3].ipa).toBeNull();});
+it('rejects oversized input',async()=>{await expect(pronunciation('x'.repeat(501))).rejects.toThrow();});

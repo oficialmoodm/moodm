@@ -1,0 +1,121 @@
+.detector-bar {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 12px;
+}
+
+.detector-track-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detector-app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.detector-track-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.detector-title-line {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.detector-artist-line {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.detector-center-col {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detector-timeline-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.detector-progress-bg {
+  width: 100%;
+  height: 4px;
+  background: var(--surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.detector-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 200ms ease;
+}
+
+.detector-right-col {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.detector-listened-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  text-align: right;
+}
+
+.detector-listened-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.detector-listened-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+.sim-buttons-group {
+  display: flex;
+  gap: 4px;
+}
+
+.sim-btn {
+  padding: 4px 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.sim-btn:hover {
+  background: var(--surface-3);
+  color: #ffffff;
+}

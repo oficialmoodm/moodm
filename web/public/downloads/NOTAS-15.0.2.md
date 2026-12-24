@@ -1,0 +1,1 @@
+Moodm v15.0.2 incluye el rediseño completo de Pixel Edition a 256 píxeles con tipografía pixel integral en toda la aplicación, mosaico pixel a pixel sobre el fondo ambiental desvanecido original, portadas rasterizadas en Pixel Art HD, controles modernos en cristal y restablecimiento de contraseña mediante código temporal.

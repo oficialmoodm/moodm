@@ -1,0 +1,14 @@
+{
+    "version":  "15.13.3",
+    "installer":  "Moodm-v15.13.3-Windows.exe",
+    "installer_sha256":  "A130032DA382636F1EE28228D82C9104032CA3D958A1793D436392638E59CB03",
+    "package_sha256":  "34D0C701B51B570BC40FC85ADB6CE25983AEF21F83A389BFA64A820046F91847",
+    "package_bytes":  234891384,
+    "parts":  12,
+    "release_date":  "2026-12-19T20:45:27.6357661Z",
+    "release_notes":  "# Moodm v15.13.3\n\n- Corrección definitiva de `SQLite Error 10: \u0027disk I/O error\u0027` en `Moodm.Agent`: migración automática de `journal_mode=WAL` a `journal_mode=TRUNCATE` (elimina conflictos con el archivo `-shm` en Windows) y auto-recuperación al arrancar sin perder datos.\n- Prevención de bloqueos concurrentes entre Electron (`node:sqlite`) y `Moodm.Agent` añadiendo `busy_timeout=5000` y desactivando el pooling persistente de conexiones SQLite.\n",
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-12-19T20:45:24.9378384Z",
+    "defender_signature_version":  "1.467.74.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

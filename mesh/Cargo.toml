@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mesh-core",
+    "crates/mesh-lang",
+    "crates/mesh-bytecode",
+    "crates/mesh-fabric",
+    "crates/mesh-runtime",
+    "crates/mesh-windows",
+    "crates/mesh-intelligence",
+    "crates/mesh-cli",
+    "crates/mesh-e2e",
+]

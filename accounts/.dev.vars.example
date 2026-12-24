@@ -1,0 +1,8 @@
+# Configura tus secretos reales localmente (sin subir al repositorio) o con `wrangler secret put` en producción.
+BETTER_AUTH_SECRET=reemplazar-por-secreto-aleatorio-de-al-menos-32-caracteres
+RESEND_API_KEY=
+MOODM_FROM_EMAIL=Moodm <no-reply@moodm.app>
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+LASTFM_API_KEY=
+ACOUSTID_API_KEY=

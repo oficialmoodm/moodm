@@ -1,0 +1,117 @@
+.support-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.support-search-input {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border-light);
+  border-radius: 12px;
+  padding: 16px 20px 16px 50px;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.support-search-input:focus {
+  border-color: var(--accent);
+}
+
+.support-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.support-cat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.support-cat-card:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--surface-border-light);
+  transform: translateY(-2px);
+}
+
+.cat-icon {
+  color: var(--accent);
+}
+
+.cat-title {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.cat-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.faqs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid var(--surface-border);
+  padding-top: 48px;
+}
+
+.faqs-main-title {
+  font-size: 32px;
+  color: #ffffff;
+}
+
+.faqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-question {
+  font-size: 17px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.faq-answer {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .support-cats-grid {
+    grid-template-columns: 1fr;
+  }
+}

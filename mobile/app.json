@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Moodm",
+    "slug": "moodm",
+    "version": "0.3.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "moodm",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.moodm.app",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "NSFaceIDUsageDescription": "Moodm utiliza Face ID para desbloquear tu sesión guardada en este iPhone."
+      }
+    },
+    "plugins": [
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Moodm utiliza Face ID para desbloquear tu sesión guardada en este iPhone."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Permite a Moodm confirmar tu identidad con Face ID."
+        }
+      ],
+      "expo-document-picker"
+    ],
+    "web": { "bundler": "metro", "favicon": "./assets/icon.png" }
+  }
+}

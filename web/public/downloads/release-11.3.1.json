@@ -1,0 +1,11 @@
+﻿{
+    "version":  "11.3.1",
+    "installer":  "Moodm-v11.3.1-Windows.exe",
+    "installer_sha256":  "F9B95B6B72F295E358D7F80FAB3819B74BDC04D0C367EEC3BC62773F66E743C8",
+    "package_sha256":  "CA1F788E6001155FC3ADA193B90A06C61B57FB5403FE91A791BA7010228FE811",
+    "parts":  13,
+    "signature":  "NotSigned",
+    "defender_local_scan_completed_at":  "2026-11-08T03:35:14.4524892Z",
+    "defender_signature_version":  "1.463.184.0",
+    "note":  "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

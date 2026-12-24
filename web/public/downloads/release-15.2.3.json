@@ -1,0 +1,11 @@
+{
+  "version": "15.2.3",
+  "installer": "Moodm-v15.2.3-Windows.exe",
+  "installer_sha256": "B777E6CFDF748B0C1834C1B3CB4D051F987345694EB05C1FE0CC8A12BCDCCD20",
+  "package_sha256": "B777E6CFDF748B0C1834C1B3CB4D051F987345694EB05C1FE0CC8A12BCDCCD20",
+  "package_bytes": 162189981,
+  "parts": 8,
+  "release_date": "2026-12-04T23:47:53.470Z",
+  "release_notes": "Moodm v15.2.3 estrena la nueva UI del Centro de Novedades acorde a Moodm, el botón mejor separado de los controles de ventana, avisos automáticos de cada novedad y enlace directo a Moodm Oficial en Telegram.",
+  "signature": "727af265815f867f731e95e215d74b4faf0404b2ad21a14a25f9f3a56fc135e13c02a290bc2cb2e44080855bfd88d9019a495816c0605a7d43520e193d2db702"
+}

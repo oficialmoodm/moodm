@@ -1,0 +1,20 @@
+.plr { position: relative; min-height: 460px; border-radius: 16px; overflow: hidden; background: #070a0c; color: #f4f4f1; display: flex; flex-shrink: 0; }
+.plr-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, 1fr); }
+.plr-mosaic div { position: relative; overflow: hidden; }
+.plr-mosaic i { position: absolute; inset: 0; animation: plr-turn 6s ease-in-out infinite; }
+.plr-mosaic .s0 { border-radius: 50%; }
+.plr-mosaic .s1 { border-radius: 100% 0 0 0; }
+.plr-mosaic .s2 { border-radius: 999px 999px 0 0; }
+.plr-mosaic .s3 { clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.plr-card { position: relative; flex: 1; min-width: 0; margin: 48px; padding: 32px 40px; background: #070a0c; display: flex; flex-direction: column; gap: 14px; }
+.plr-card > span, .plr-card p { color: #b5c1c5; }
+.plr-card h2 { margin: 0; font-size: clamp(30px, 4vw, 56px); line-height: 1.05; overflow-wrap: anywhere; }
+.plr-card p { margin: 0; font-size: 18px; line-height: 1.6; white-space: pre-line; }
+.plr-progress { display: flex; gap: 6px; }
+.plr-progress u { flex: 1; height: 4px; background: #f4f4f1; opacity: 0.3; }
+.plr-progress u.on { opacity: 1; }
+.plr-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.plr-controls button { min-height: 40px; padding: 0 20px; border: 1px solid #f4f4f1; border-radius: 20px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.plr-controls button:focus-visible { outline: 2px solid #f4f4f1; outline-offset: 3px; }
+@keyframes plr-turn { 50% { transform: rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .plr-mosaic i { animation: none; } }

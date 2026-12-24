@@ -1,0 +1,11 @@
+{
+  "version": "7.3.0",
+  "installer": "Moodm-v7.3.0-Windows.exe",
+  "installer_sha256": "38B285430DB6FC9F0528A2F840651FDF999B5E644E4C6E6144399E7B400FE7FD",
+  "package_sha256": "EAD7CE96A54CA1FA3F40AB4D05B681FFFC27D2AD90F0225CC00A8A81720EA477",
+  "parts": 8,
+  "signature": "NotSigned",
+  "defender_local_scan_completed_at": "2026-10-15T23:11:49.6042151Z",
+  "defender_signature_version": "1.461.41.0",
+  "note": "Local Defender scan completed with no matching detections. Not a guarantee for other devices."
+}

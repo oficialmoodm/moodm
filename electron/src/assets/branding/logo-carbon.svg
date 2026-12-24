@@ -1,0 +1,11 @@
+<svg width="67" height="78" viewBox="0 0 67 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="carbon-clip">
+      <path d="M3 56V35A13.25 13.25 0 0 1 25.25 25.28A13.25 13.25 0 0 1 47.5 35V56H39V35A4.75 4.75 0 0 0 29.5 35V56H21V35A4.75 4.75 0 0 0 11.5 35V56H3ZM63.7 50.8A5.2 5.2 0 1 1 53.3 50.8A5.2 5.2 0 1 1 63.7 50.8Z"/>
+    </clipPath>
+    <pattern id="carbon-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10L10 0M-2.5 2.5L2.5 -2.5M7.5 12.5L12.5 7.5" stroke="white" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="67" height="78" fill="url(#carbon-pattern)" clip-path="url(#carbon-clip)"/>
+</svg>
