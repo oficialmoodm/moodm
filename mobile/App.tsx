@@ -1938,7 +1938,7 @@ function MainScreen() {
                       onPress={() => {
                         Alert.alert(
                           "Eliminar cuenta permanentemente",
-                          "Se eliminarán tu cuenta, tus sesiones activas, tu clave de recuperación y tu perfil social en auth.moodm.app. Tus archivos locales en el dispositivo permanecerán intactos.",
+                          "Se eliminarán tu cuenta, tus sesiones activas, tu clave de recuperación y tu perfil social en Moodm. Tus archivos locales en el dispositivo permanecerán intactos.",
                           [
                             { text: "Cancelar", style: "cancel" },
                             {

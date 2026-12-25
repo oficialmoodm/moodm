@@ -1,0 +1,76 @@
+﻿name: Build Moodm iOS (Xcode IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-ios-xcode.yml"
+
+jobs:
+  build-ios-xcode-ipa:
+    name: iPhone IPA (Xcode Release)
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      EXPO_PUBLIC_AUTH_URL: https://moodm-accounts.societext.workers.dev
+      CI: "true"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Show Xcode and CocoaPods versions
+        run: |
+          xcodebuild -version
+          pod --version
+          node -v
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci || npm install
+
+      - name: Prebuild iOS Xcode Project
+        working-directory: mobile
+        run: npx expo prebuild --platform ios --clean --no-install
+
+      - name: Install CocoaPods
+        working-directory: mobile/ios
+        run: pod install --repo-update
+
+      - name: Build iOS Release (.app -> .ipa)
+        working-directory: mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace Moodm.xcworkspace \
+            -scheme Moodm \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+          rm -rf Payload Moodm-v1.0.0-iOS-unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Moodm.app Payload/Moodm.app
+          zip -r -y Moodm-v1.0.0-iOS-unsigned.ipa Payload
+          ls -lh Moodm-v1.0.0-iOS-unsigned.ipa
+          shasum -a 256 Moodm-v1.0.0-iOS-unsigned.ipa
+
+      - name: Upload Moodm iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moodm-v1.0.0-iOS-IPA
+          path: mobile/ios/Moodm-v1.0.0-iOS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

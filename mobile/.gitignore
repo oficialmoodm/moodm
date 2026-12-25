@@ -31,11 +31,17 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+*.apk
 
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
+# generated native build artifacts
+/ios/Pods/
+/ios/build/
+/ios/DerivedData/
+/ios/Payload/
+/ios/*.ipa
 /android

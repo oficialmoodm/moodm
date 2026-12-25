@@ -6,7 +6,7 @@ export type User = { name: string; email: string };
 
 const endpoint =
   process.env.EXPO_PUBLIC_AUTH_URL ||
-  "https://auth.moodm.app";
+  "https://moodm-accounts.societext.workers.dev";
 
 const key = "moodm.biometric-session.v1";
 const options: SecureStore.SecureStoreOptions = {
@@ -219,17 +219,28 @@ export async function regenerateRecoveryKey(): Promise<string> {
   return result.recoveryKey;
 }
 
+const isNativeMobile = Platform.OS === "ios" || Platform.OS === "android";
+
 export async function biometricType() {
-  if (Platform.OS !== "ios") return null;
+  if (!isNativeMobile) return null;
   const types = await LocalAuthentication.supportedAuthenticationTypesAsync();
   if (!(await LocalAuthentication.isEnrolledAsync())) return null;
-  return types.includes(
-    LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION,
-  )
-    ? "Face ID"
-    : types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT)
-      ? "Touch ID"
-      : null;
+  if (Platform.OS === "ios") {
+    return types.includes(
+      LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION,
+    )
+      ? "Face ID"
+      : types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT)
+        ? "Touch ID"
+        : null;
+  }
+  return types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT)
+    ? "Huella"
+    : types.includes(LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION)
+      ? "Desbloqueo facial"
+      : types.length > 0
+        ? "Biometría"
+        : null;
 }
 
 export async function enableBiometric() {
@@ -246,14 +257,14 @@ export async function enableBiometric() {
 
 export async function hasBiometric() {
   return (
-    Platform.OS === "ios" &&
+    isNativeMobile &&
     (await SecureStore.getItemAsync("moodm.biometric-enabled")) === "yes"
   );
 }
 
 export async function unlock(): Promise<User> {
-  if (Platform.OS !== "ios")
-    throw new Error("Face ID solo puede probarse en un iPhone compatible.");
+  if (!isNativeMobile)
+    throw new Error("El desbloqueo biométrico solo está disponible en iPhone o Android.");
   const saved = await SecureStore.getItemAsync(key, options);
   if (!saved)
     throw new Error(
@@ -287,7 +298,7 @@ export async function changePassword(current: string, password: string) {
     newPassword: password,
     revokeOtherSessions: true,
   });
-  if (Platform.OS === "ios" && (await hasBiometric())) await enableBiometric();
+  if (isNativeMobile && (await hasBiometric())) await enableBiometric();
 }
 
 export async function signOut() {
@@ -295,16 +306,16 @@ export async function signOut() {
     if (token) await api("sign-out", {});
   } finally {
     token = null;
-    if (Platform.OS === "ios") {
-      await SecureStore.deleteItemAsync(key, options);
-      await SecureStore.deleteItemAsync("moodm.biometric-enabled");
+    if (isNativeMobile) {
+      await SecureStore.deleteItemAsync(key, options).catch(() => {});
+      await SecureStore.deleteItemAsync("moodm.biometric-enabled").catch(() => {});
     }
   }
 }
 
 export async function disableBiometric() {
-  await SecureStore.deleteItemAsync(key, options);
-  await SecureStore.deleteItemAsync("moodm.biometric-enabled");
+  await SecureStore.deleteItemAsync(key, options).catch(() => {});
+  await SecureStore.deleteItemAsync("moodm.biometric-enabled").catch(() => {});
 }
 
 export async function exportMyAccountData() {
@@ -314,7 +325,7 @@ export async function exportMyAccountData() {
 export async function deleteMyAccount() {
   const result = await api("v1/auth/account", { confirm: true }, true, "DELETE");
   token = null;
-  if (Platform.OS === "ios") {
+  if (isNativeMobile) {
     await disableBiometric();
   }
   return result;
