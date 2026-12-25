@@ -11,7 +11,7 @@ on:
 jobs:
   build-ios-xcode-ipa:
     name: iPhone IPA (Xcode Release)
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       EXPO_PUBLIC_AUTH_URL: https://moodm-accounts.societext.workers.dev
@@ -74,3 +74,4 @@ jobs:
           path: mobile/ios/Moodm-v1.0.0-iOS-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
+
