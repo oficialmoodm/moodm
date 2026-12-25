@@ -1,0 +1,143 @@
+diff --git a/node_modules/expo-av/expo-module.config.json b/node_modules/expo-av/expo-module.config.json
+index 6313da6..22df4b5 100644
+--- a/node_modules/expo-av/expo-module.config.json
++++ b/node_modules/expo-av/expo-module.config.json
+@@ -1,7 +1,7 @@
+ {
+   "platforms": ["apple", "android"],
+   "apple": {
+-    "modules": ["VideoViewModule"]
++    "modules": []
+   },
+   "android": {
+     "modules": ["expo.modules.av.video.VideoViewModule", "expo.modules.av.AVModule"],
+diff --git a/node_modules/expo-av/ios/EXAV.podspec b/node_modules/expo-av/ios/EXAV.podspec
+index d057e2d..b795a69 100644
+--- a/node_modules/expo-av/ios/EXAV.podspec
++++ b/node_modules/expo-av/ios/EXAV.podspec
+@@ -31,7 +31,7 @@ Pod::Spec.new do |s|
+     s.source_files = "#{s.name}/**/*.h"
+     s.vendored_frameworks = "#{s.name}.xcframework"
+   else
+-    s.source_files = "#{s.name}/**/*.{h,m,mm,swift}"
++    s.source_files = "#{s.name}/**/*.{h,m,mm}"
+     s.tvos.exclude_files = "#{s.name}/**/EXAudioRecordingPermissionRequester.{h,m}",
+                            "#{s.name}/**/EXAV.m"
+     s.ios.exclude_files  = "#{s.name}/**/EXAVTV.m"
+diff --git a/node_modules/expo-av/ios/EXAV/EXAV.h b/node_modules/expo-av/ios/EXAV/EXAV.h
+index 42a79e1..3fc1683 100644
+--- a/node_modules/expo-av/ios/EXAV/EXAV.h
++++ b/node_modules/expo-av/ios/EXAV/EXAV.h
+@@ -7,7 +7,24 @@
+ #import <ExpoModulesCore/EXModuleRegistryConsumer.h>
+ #import <ExpoModulesCore/EXAppLifecycleListener.h>
+ #import <ExpoModulesCore/EXExportedModule.h>
+-#import <ExpoModulesCore/EXEventEmitter.h>
++
++typedef EXPromiseResolveBlock UMPromiseResolveBlock;
++typedef EXPromiseRejectBlock UMPromiseRejectBlock;
++
++#define EXLogInfo(fmt, ...) NSLog((@"EXAV Info: " fmt), ##__VA_ARGS__)
++#define EXLogWarn(fmt, ...) NSLog((@"EXAV Warn: " fmt), ##__VA_ARGS__)
++#define EXLogError(fmt, ...) NSLog((@"EXAV Error: " fmt), ##__VA_ARGS__)
++
++static inline NSError * _Nonnull EXErrorWithMessage(NSString * _Nonnull message) {
++  return [NSError errorWithDomain:@"EXAV" code:0 userInfo:@{NSLocalizedDescriptionKey: message}];
++}
++
++@protocol EXEventEmitter <NSObject>
++- (NSArray<NSString *> *)supportedEvents;
++- (void)startObserving;
++- (void)stopObserving;
++@end
++
+ #import <EXAV/EXAVObject.h>
+ 
+ typedef NS_OPTIONS(NSUInteger, EXAudioInterruptionMode)
+diff --git a/node_modules/expo-av/ios/EXAV/EXAV.m b/node_modules/expo-av/ios/EXAV/EXAV.m
+index 7153d28..976417e 100644
+--- a/node_modules/expo-av/ios/EXAV/EXAV.m
++++ b/node_modules/expo-av/ios/EXAV/EXAV.m
+@@ -3,7 +3,11 @@
+ #import <AVFoundation/AVFoundation.h>
+ 
+ #import <ExpoModulesCore/EXUIManager.h>
+-#import <ExpoModulesCore/EXEventEmitterService.h>
++
++@protocol EXEventEmitterService <NSObject>
++- (void)sendEventWithName:(NSString * _Nonnull)eventName body:(id _Nullable)body;
++@end
++
+ #import <ExpoModulesCore/EXAppLifecycleService.h>
+ #import <ExpoModulesCore/EXFileSystemInterface.h>
+ #import <ExpoModulesCore/EXPermissionsInterface.h>
+@@ -17,8 +21,13 @@
+ #import <EXAV/EXAV+AudioSampleCallback.h>
+ #if __has_include(<EXAV/EXAV-Swift.h>)
+ #import <EXAV/EXAV-Swift.h>
+-#else
++#elif __has_include("EXAV-Swift.h")
+ #import "EXAV-Swift.h"
++#else
++@interface ExpoVideoView : UIView
++@end
++@implementation ExpoVideoView
++@end
+ #endif
+ 
+ NSString *const EXAudioRecordingOptionsIsMeteringEnabledKey = @"isMeteringEnabled";
+@@ -505,7 +514,7 @@ withEXVideoViewForTag:(nonnull NSNumber *)reactTag
+     } else {
+       reject(@"E_VIDEO_TAGINCORRECT", [NSString stringWithFormat:@"Invalid view returned from registry, expecting EXVideo, got: %@", view], nil);
+     }
+-  } forView:reactTag ofClass:[ExpoVideoView class]];
++  } forView:reactTag ofClass:(NSClassFromString(@"ExpoVideoView") ?: [UIView class])];
+ }
+ 
+ #pragma mark - Internal audio recording helper methods
+diff --git a/node_modules/expo-av/ios/EXAV/EXAVTV.m b/node_modules/expo-av/ios/EXAV/EXAVTV.m
+index b6fccda..19e859e 100644
+--- a/node_modules/expo-av/ios/EXAV/EXAVTV.m
++++ b/node_modules/expo-av/ios/EXAV/EXAVTV.m
+@@ -3,7 +3,11 @@
+ #import <AVFoundation/AVFoundation.h>
+ 
+ #import <ExpoModulesCore/EXUIManager.h>
+-#import <ExpoModulesCore/EXEventEmitterService.h>
++
++@protocol EXEventEmitterService <NSObject>
++- (void)sendEventWithName:(NSString * _Nonnull)eventName body:(id _Nullable)body;
++@end
++
+ #import <ExpoModulesCore/EXAppLifecycleService.h>
+ #import <ExpoModulesCore/EXFileSystemInterface.h>
+ #import <ExpoModulesCore/EXPermissionsInterface.h>
+diff --git a/node_modules/expo-av/ios/EXAV/EXAudioRecordingPermissionRequester.m b/node_modules/expo-av/ios/EXAV/EXAudioRecordingPermissionRequester.m
+index 7d8375a..586db4b 100644
+--- a/node_modules/expo-av/ios/EXAV/EXAudioRecordingPermissionRequester.m
++++ b/node_modules/expo-av/ios/EXAV/EXAudioRecordingPermissionRequester.m
+@@ -27,7 +27,7 @@ static SEL recordRecordPermissionSelector;
+ 
+   NSString *microphoneUsageDescription = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"NSMicrophoneUsageDescription"];
+   if (!microphoneUsageDescription) {
+-    EXFatal(EXErrorWithMessage(@"This app is missing NSMicrophoneUsageDescription, so audio services will fail. Add one of these keys to your bundle's Info.plist."));
++    NSLog(@"This app is missing NSMicrophoneUsageDescription, so audio recording services will fail.");
+     systemStatus = AVAudioSessionRecordPermissionDenied;
+   } else {
+     systemStatus = [[AVAudioSession sharedInstance] recordPermission];
+diff --git a/node_modules/expo-av/ios/EXAV/Video/EXVideoView.h b/node_modules/expo-av/ios/EXAV/Video/EXVideoView.h
+index f7ff4ee..eb0d0c8 100644
+--- a/node_modules/expo-av/ios/EXAV/Video/EXVideoView.h
++++ b/node_modules/expo-av/ios/EXAV/Video/EXVideoView.h
+@@ -1,7 +1,10 @@
+ // Copyright 2015-present 650 Industries. All rights reserved.
+ 
+ #import <ExpoModulesCore/EXModuleRegistry.h>
+-#import <ExpoModulesCore/EXLegacyExpoViewProtocol.h>
++
++@protocol EXLegacyExpoViewProtocol <NSObject>
++- (instancetype)initWithModuleRegistry:(nullable EXModuleRegistry *)moduleRegistry;
++@end
+ 
+ #import <EXAV/EXAVObject.h>
+ #import <EXAV/EXVideoPlayerViewControllerDelegate.h>

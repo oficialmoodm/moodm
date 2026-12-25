@@ -8,10 +8,14 @@ on:
       - "mobile/**"
       - ".github/workflows/build-ios-xcode.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-ios-xcode-ipa:
     name: iPhone IPA (Xcode Release)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       EXPO_PUBLIC_AUTH_URL: https://moodm-accounts.societext.workers.dev
@@ -24,45 +28,60 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
 
-      - name: Show Xcode and CocoaPods versions
+      - name: Install mobile dependencies and apply patches
+        working-directory: mobile
+        run: npm install
+
+      - name: Select Xcode
         run: |
+          ls -d /Applications/Xcode* || true
+          if [ -d "/Applications/Xcode_26.3.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          elif [ -d "/Applications/Xcode_26.2.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.2.app
+          elif [ -d "/Applications/Xcode_26.1.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.1.app
+          elif [ -d "/Applications/Xcode_26.0.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.0.app
+          elif [ -d "/Applications/Xcode.app" ]; then
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
-          pod --version
-          node -v
+          swift --version
+          uname -m
 
-      - name: Install mobile dependencies
-        working-directory: mobile
-        run: npm ci || npm install
+      - name: Setup Ruby and CocoaPods
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: false
 
-      - name: Prebuild iOS Xcode Project
-        working-directory: mobile
-        run: npx expo prebuild --platform ios --clean --no-install
-
-      - name: Install CocoaPods
+      - name: Install CocoaPods dependencies
         working-directory: mobile/ios
         run: pod install --repo-update
 
-      - name: Build iOS Release (.app -> .ipa)
+      - name: Build Xcode Workspace (Release arm64)
         working-directory: mobile/ios
         run: |
           set -o pipefail
-          xcodebuild \
+          xcodebuild clean build \
             -workspace Moodm.xcworkspace \
             -scheme Moodm \
             -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath derived_data \
+            CODE_SIGN_STYLE="Manual" \
             CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM="" \
-            build
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package unsigned .ipa
+        working-directory: mobile/ios
+        run: |
           rm -rf Payload Moodm-v1.0.0-iOS-unsigned.ipa
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Moodm.app Payload/Moodm.app
+          cp -R derived_data/Build/Products/Release-iphoneos/Moodm.app Payload/Moodm.app
           zip -r -y Moodm-v1.0.0-iOS-unsigned.ipa Payload
           ls -lh Moodm-v1.0.0-iOS-unsigned.ipa
           shasum -a 256 Moodm-v1.0.0-iOS-unsigned.ipa
@@ -74,4 +93,3 @@ jobs:
           path: mobile/ios/Moodm-v1.0.0-iOS-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
-
