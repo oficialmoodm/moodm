@@ -1,5 +1,13 @@
 # moodm.
 
+**Tu música, con contexto.**
+
+- **Actualizaciones, capturas reales, preguntas frecuentes y comentarios:** https://oficialmoodm.github.io/moodm/
+- **Soporte y Manifiesto (qué es Moodm, finalidad, público, qué pretende y qué no):** https://oficialmoodm.github.io/moodm/soporte.html
+- **Descargas oficiales (Windows / Linux):** https://moodm-winui-preview-20260924.societext.workers.dev/descargar
+
+---
+
 Versión Windows 0.2.0: **interfaz de producto sobre el MVP técnico** y **web oficial multipágina**. No es todavía una versión pública estable.
 
 ## Abrir la aplicación
